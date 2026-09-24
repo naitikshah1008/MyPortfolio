@@ -4,6 +4,14 @@ import { BrowserRouter } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import App from "./App.jsx";
 import "./index.css";
+import { loadHomepageData, cacheHomepageData } from "./utils/homepage";
+import { loadHomePage } from "./utils/routePreloaders";
+
+// Start the request alongside the route chunk, before React mounts the page.
+if (window.location.pathname === "/") {
+  loadHomePage().catch(() => {});
+  loadHomepageData().then(cacheHomepageData).catch(() => {});
+}
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

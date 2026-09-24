@@ -6,15 +6,17 @@ import useThemeStore from "./store/themeStore";
 import MainLayout from "./layouts/MainLayout";
 import {
   loadBlogPage,
+  loadHomePage,
+  loadProjectDetailPage,
   loadExperiencePage,
   loadProjectsPage,
   loadSkillsPage,
 } from "./utils/routePreloaders";
 
 // Public Pages
-const Home = lazy(() => import("./pages/Home"));
+const Home = lazy(loadHomePage);
 const Projects = lazy(loadProjectsPage);
-const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
+const ProjectDetail = lazy(loadProjectDetailPage);
 const Skills = lazy(loadSkillsPage);
 const Experience = lazy(loadExperiencePage);
 const CodingStats = lazy(() => import("./pages/CodingStats"));

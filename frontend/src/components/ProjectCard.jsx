@@ -1,8 +1,14 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FiGithub, FiExternalLink } from "react-icons/fi";
+import { prefetchProject } from "../utils/projects";
+import { loadProjectDetailPage } from "../utils/routePreloaders";
 
 const ProjectCard = ({ project }) => {
+  const preloadDetails = () => {
+    loadProjectDetailPage().catch(() => {});
+    prefetchProject(project._id);
+  };
   return (
     <motion.div whileHover={{ y: -4 }} className="card group overflow-hidden">
       {/* Project Image */}
@@ -77,6 +83,10 @@ const ProjectCard = ({ project }) => {
         {/* View Details */}
         <Link
           to={`/projects/${project._id}`}
+          state={{ project }}
+          onMouseEnter={preloadDetails}
+          onFocus={preloadDetails}
+          onTouchStart={preloadDetails}
           className="inline-flex items-center gap-2 font-medium text-primary-700 transition-colors duration-200 hover:text-primary-900 dark:text-primary-300 dark:hover:text-primary-200"
         >
           View Details

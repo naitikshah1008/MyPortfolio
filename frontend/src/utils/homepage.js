@@ -1,6 +1,9 @@
 import api from "./api";
 
 const HOME_CACHE_KEY = "homepage-data-v1";
+let homepagePromise;
+let latestHomepage;
+let homepageFetchedAt = 0;
 
 const getYearsExperience = (experiences = []) => {
   const totalMonths = experiences.reduce((months, experience) => {
@@ -106,15 +109,21 @@ export const getCachedHomepageData = () => {
 
 export const cacheHomepageData = (data) => {
   if (hasRenderableHomepageData(data)) {
-    localStorage.setItem(HOME_CACHE_KEY, JSON.stringify(data));
+    try {
+      localStorage.setItem(HOME_CACHE_KEY, JSON.stringify(data));
+    } catch {
+      // Storage restrictions must not prevent freshly fetched content rendering.
+    }
   }
 };
 
 export const invalidateHomepageCache = () => {
+  homepagePromise = null;
+  latestHomepage = null;
   localStorage.removeItem(HOME_CACHE_KEY);
 };
 
-export const loadHomepageData = async () => {
+const fetchHomepageData = async () => {
   try {
     const { data } = await api.get("/homepage");
 
@@ -122,8 +131,30 @@ export const loadHomepageData = async () => {
       return toHomepageShape(data);
     }
   } catch (error) {
-    // Deployed backends may not have the consolidated endpoint yet.
+    // Only older backends need the legacy endpoints, not a slow or failing host.
+    if (![404, 405].includes(error.response?.status)) throw error;
   }
 
   return loadLegacyHomepageData();
+};
+
+export const loadHomepageData = () => {
+  if (latestHomepage && Date.now() - homepageFetchedAt < 30_000) {
+    return Promise.resolve(latestHomepage);
+  }
+  if (!homepagePromise) {
+    const request = fetchHomepageData().then((data) => {
+      if (homepagePromise === request) {
+        latestHomepage = data;
+        homepageFetchedAt = Date.now();
+      }
+      return data;
+    });
+    homepagePromise = request;
+    const clear = () => {
+      if (homepagePromise === request) homepagePromise = null;
+    };
+    request.then(clear, clear);
+  }
+  return homepagePromise;
 };

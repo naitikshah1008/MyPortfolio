@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   FiArrowLeft,
@@ -8,32 +8,52 @@ import {
   FiCalendar,
   FiTag,
 } from "react-icons/fi";
-import api from "../utils/api";
-import toast from "react-hot-toast";
+import { getCachedProject, loadProject } from "../utils/projects";
 import { formatProjectCategory } from "../utils/constants";
 
 const ProjectDetail = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
-  const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { state } = useLocation();
+  const initialProject =
+    getCachedProject(id) ||
+    (state?.project?._id === id ? state.project : null);
+  const [result, setResult] = useState({
+    id,
+    project: initialProject,
+    loading: !initialProject,
+  });
+  const [retry, setRetry] = useState(0);
+  const { project, loading, error } = result.id === id
+    ? result
+    : { project: initialProject, loading: !initialProject };
 
   useEffect(() => {
+    let active = true;
+    const cached =
+      getCachedProject(id) ||
+      (state?.project?._id === id ? state.project : null);
+    setResult({ id, project: cached, loading: !cached });
     const fetchProject = async () => {
       try {
-        const response = await api.get(`/projects/${id}`);
-        setProject(response.data);
+        const data = await loadProject(id);
+        if (active) setResult({ id, project: data, loading: false });
       } catch (error) {
-        console.error("Error fetching project:", error);
-        toast.error("Failed to load project details");
-        navigate("/projects");
-      } finally {
-        setLoading(false);
+        if (!active) return;
+        const missing = error.response?.status === 404;
+        setResult({
+          id,
+          project: missing ? null : cached,
+          loading: false,
+          error: missing ? null : "Unable to refresh project details. Please try again.",
+        });
       }
     };
 
     fetchProject();
-  }, [id, navigate]);
+    return () => {
+      active = false;
+    };
+  }, [id, state, retry]);
 
   if (loading) {
     return (
@@ -56,8 +76,13 @@ const ProjectDetail = () => {
       <div className="min-h-screen pt-20 section">
         <div className="container text-center">
           <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">
-            Project Not Found
+            {error ? "Unable to Load Project" : "Project Not Found"}
           </h1>
+          {error && (
+            <button onClick={() => setRetry((value) => value + 1)} className="btn-outline mr-4">
+              Try Again
+            </button>
+          )}
           <Link to="/projects" className="btn-primary inline-block">
             Back to Projects
           </Link>
@@ -70,6 +95,12 @@ const ProjectDetail = () => {
     <div className="min-h-screen bg-stone-50 pt-20 dark:bg-dark-900">
       <div className="section">
         <div className="container">
+          {error && (
+            <div role="status" className="mb-6 text-gray-700 dark:text-gray-300">
+              {error}{" "}
+              <button onClick={() => setRetry((value) => value + 1)} className="underline">Retry</button>
+            </div>
+          )}
           {/* Back Button */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}

@@ -5,6 +5,8 @@ import { prefetchSkills } from "./skills";
 
 export const loadBlogPage = () => import("../pages/Blog");
 export const loadProjectsPage = () => import("../pages/Projects");
+export const loadHomePage = () => import("../pages/Home");
+export const loadProjectDetailPage = () => import("../pages/ProjectDetail");
 export const loadSkillsPage = () => import("../pages/Skills");
 export const loadExperiencePage = () => import("../pages/Experience");
 

@@ -45,9 +45,10 @@ export const getProjects = async (req, res) => {
 // @access  Public
 export const getProjectById = async (req, res) => {
   try {
-    const project = await Project.findById(req.params.id);
+    const project = await Project.findById(req.params.id).lean();
 
     if (project) {
+      setCollectionCacheHeaders(req, res);
       res.json(project);
     } else {
       res.status(404).json({ message: "Project not found" });
