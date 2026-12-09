@@ -4,44 +4,48 @@ import { motion } from "framer-motion";
 import { FiCalendar, FiEye, FiArrowLeft, FiUser } from "react-icons/fi";
 import toast from "react-hot-toast";
 import api from "../utils/api";
+import { getSnapshotBlog } from "../utils/blogs";
 
 const BlogDetail = () => {
   const { id } = useParams();
-  const [blog, setBlog] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // Show the post from the snapshot built into the site right away, then
+  // refresh it from the API.
+  const [blog, setBlog] = useState(() => getSnapshotBlog(id));
+  const [loading, setLoading] = useState(() => !getSnapshotBlog(id));
 
   useEffect(() => {
-    fetchBlog();
-  }, [id]);
+    let active = true;
+    const saved = getSnapshotBlog(id);
+    setBlog(saved);
+    setLoading(!saved);
 
-  const fetchBlog = async () => {
-    try {
-      // Try to fetch by slug first, then by ID if that fails
-      let data;
-      try {
-        const response = await api.get(`/blogs/${id}`);
-        data = response.data;
-      } catch (error) {
-        // If fetching by slug fails, it might be an ID
-        if (error.response?.status === 404) {
-          toast.error("Blog post not found");
-          setLoading(false);
-          return;
+    api
+      .get(`/blogs/${encodeURIComponent(id)}`) // accepts a slug or an id
+      .then(({ data }) => {
+        if (!active) return;
+        setBlog(data);
+        // View counting is best-effort and must never affect the page.
+        if (data._id) {
+          api.post(`/blogs/${data._id}/views`).catch(() => {});
         }
-        throw error;
-      }
+      })
+      .catch((error) => {
+        if (!active) return;
+        if (error.response?.status === 404) {
+          setBlog(null);
+          toast.error("Blog post not found");
+        } else if (!saved) {
+          toast.error("Failed to load blog post");
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
-      setBlog(data);
-      // Increment view count using the blog's actual ID
-      if (data._id) {
-        await api.post(`/blogs/${data._id}/views`);
-      }
-    } catch (error) {
-      toast.error("Failed to load blog post");
-    } finally {
-      setLoading(false);
-    }
-  };
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   if (loading) {
     return (

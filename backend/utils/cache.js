@@ -8,6 +8,6 @@ export const setCollectionCacheHeaders = (req, res) => {
 
   res.set(
     "Cache-Control",
-    "public, max-age=60, s-maxage=300, stale-while-revalidate=86400"
+    "public, max-age=60, s-maxage=300, stale-while-revalidate=604800, stale-if-error=604800"
   );
 };

@@ -13,7 +13,10 @@ const Blog = () => {
   useEffect(() => {
     loadBlogs()
       .then(setBlogs)
-      .catch(() => toast.error("Failed to load blogs"))
+      .catch(() => {
+        // Keep showing saved content quietly if the refresh fails.
+        if (blogs.length === 0) toast.error("Failed to load blogs");
+      })
       .finally(() => setLoading(false));
   }, []);
 

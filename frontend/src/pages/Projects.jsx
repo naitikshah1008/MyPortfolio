@@ -13,7 +13,10 @@ const Projects = () => {
   useEffect(() => {
     loadProjects()
       .then(setProjects)
-      .catch(() => toast.error("Failed to load projects"))
+      .catch(() => {
+        // Keep showing saved content quietly if the refresh fails.
+        if (projects.length === 0) toast.error("Failed to load projects");
+      })
       .finally(() => setLoading(false));
   }, []);
 

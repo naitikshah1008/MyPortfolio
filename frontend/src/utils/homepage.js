@@ -1,4 +1,5 @@
 import api from "./api";
+import { readContent, removeContent, writeContent } from "./contentCache";
 
 const HOME_CACHE_KEY = "homepage-data-v1";
 let homepagePromise;
@@ -97,30 +98,22 @@ const loadLegacyHomepageData = async () => {
   };
 };
 
-export const getCachedHomepageData = () => {
-  try {
-    const cached = localStorage.getItem(HOME_CACHE_KEY);
-    const parsed = cached ? JSON.parse(cached) : null;
-    return hasRenderableHomepageData(parsed) ? parsed : null;
-  } catch (error) {
-    return null;
-  }
-};
+// Freshest of this browser's cache and the snapshot built into the site.
+export const getCachedHomepageData = () =>
+  readContent(HOME_CACHE_KEY, "homepage", (data) =>
+    hasRenderableHomepageData(data) ? toHomepageShape(data) : null
+  );
 
 export const cacheHomepageData = (data) => {
   if (hasRenderableHomepageData(data)) {
-    try {
-      localStorage.setItem(HOME_CACHE_KEY, JSON.stringify(data));
-    } catch {
-      // Storage restrictions must not prevent freshly fetched content rendering.
-    }
+    writeContent(HOME_CACHE_KEY, data);
   }
 };
 
 export const invalidateHomepageCache = () => {
   homepagePromise = null;
   latestHomepage = null;
-  localStorage.removeItem(HOME_CACHE_KEY);
+  removeContent(HOME_CACHE_KEY);
 };
 
 const fetchHomepageData = async () => {

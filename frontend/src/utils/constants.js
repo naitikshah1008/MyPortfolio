@@ -1,4 +1,6 @@
-export const API_URL = import.meta.env.VITE_API_URL || "https://portfolio-server-sigma-liart.vercel.app";
+export const API_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? "" : "https://portfolio-server-sigma-liart.vercel.app");
 
 export const ROUTES = {
   HOME: "/",

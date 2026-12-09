@@ -28,7 +28,10 @@ const Skills = () => {
   useEffect(() => {
     loadSkills()
       .then(setSkills)
-      .catch(() => toast.error("Failed to load skills"))
+      .catch(() => {
+        // Keep showing saved content quietly if the refresh fails.
+        if (skills.length === 0) toast.error("Failed to load skills");
+      })
       .finally(() => setLoading(false));
   }, []);
 

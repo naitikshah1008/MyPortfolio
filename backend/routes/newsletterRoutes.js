@@ -1,13 +1,17 @@
 import express from "express";
 import Newsletter from "../models/Newsletter.js";
-import { protect } from "../middleware/auth.js";
+import { protect, admin } from "../middleware/auth.js";
+import { newsletterLimiter } from "../middleware/rateLimit.js";
+import { validateObjectId } from "../middleware/validateObjectId.js";
 
 const router = express.Router();
+
+router.param("id", validateObjectId);
 
 // @route   POST /api/newsletter/subscribe
 // @desc    Subscribe to newsletter
 // @access  Public
-router.post("/subscribe", async (req, res) => {
+router.post("/subscribe", newsletterLimiter, async (req, res) => {
   try {
     const { email } = req.body;
 
@@ -48,7 +52,7 @@ router.post("/subscribe", async (req, res) => {
 // @route   GET /api/newsletter
 // @desc    Get all newsletter subscribers
 // @access  Private/Admin
-router.get("/", protect, async (req, res) => {
+router.get("/", protect, admin, async (req, res) => {
   try {
     const subscribers = await Newsletter.find().sort({ createdAt: -1 });
     res.json(subscribers);
@@ -60,7 +64,7 @@ router.get("/", protect, async (req, res) => {
 // @route   DELETE /api/newsletter/:id
 // @desc    Delete subscriber
 // @access  Private/Admin
-router.delete("/:id", protect, async (req, res) => {
+router.delete("/:id", protect, admin, async (req, res) => {
   try {
     const subscriber = await Newsletter.findById(req.params.id);
     if (!subscriber) {

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { API_URL } from "./constants";
+import useAuthStore from "../store/authStore";
 
 const api = axios.create({
   baseURL: API_URL.endsWith('/') ? `${API_URL}api` : `${API_URL}/api`,
@@ -22,8 +23,9 @@ api.interceptors.response.use(
       // Only redirect to login if user is accessing admin routes
       const currentPath = window.location.pathname;
       if (currentPath.startsWith("/admin")) {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        // Clear every copy of the session (including the persisted store),
+        // otherwise the admin area still thinks we're logged in.
+        useAuthStore.getState().logout();
         window.location.href = "/login";
       }
     }

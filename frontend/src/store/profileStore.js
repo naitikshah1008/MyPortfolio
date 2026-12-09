@@ -1,11 +1,19 @@
 import { create } from "zustand";
 import api from "../utils/api";
 import { getFallbackProfile } from "../utils/profile";
+import { getCachedHomepageData } from "../utils/homepage";
 
 let profilePromise;
 
+// Saved owner profile (browser cache or built-in snapshot), so the hero and
+// footer show real details immediately; the API still refreshes them.
+const initialProfile = () => ({
+  ...getFallbackProfile(),
+  ...(getCachedHomepageData()?.ownerProfile || {}),
+});
+
 const useProfileStore = create((set, get) => ({
-  profile: getFallbackProfile(),
+  profile: initialProfile(),
   hasLoadedProfile: false,
 
   setProfile: (profile) =>

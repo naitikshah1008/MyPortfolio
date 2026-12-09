@@ -1,4 +1,10 @@
 import api from "./api";
+import {
+  getSnapshotValue,
+  readContent,
+  removeContent,
+  writeContent,
+} from "./contentCache";
 
 const BLOGS_CACHE_KEY = "blogs-data-v1";
 let blogsPromise;
@@ -13,14 +19,17 @@ const preloadBlogImages = (blogs) => {
   });
 };
 
-export const getCachedBlogs = () => {
-  try {
-    const cached = localStorage.getItem(BLOGS_CACHE_KEY);
-    return cached ? JSON.parse(cached) : [];
-  } catch (error) {
-    return [];
-  }
-};
+const publishedOnly = (data) =>
+  Array.isArray(data) ? data.filter((blog) => blog.published !== false) : null;
+
+export const getCachedBlogs = () =>
+  readContent(BLOGS_CACHE_KEY, "blogs", publishedOnly) || [];
+
+// Full post (with content) from the snapshot built into the site, by slug or id.
+export const getSnapshotBlog = (slugOrId) =>
+  publishedOnly(getSnapshotValue("blogs"))?.find(
+    (blog) => blog.slug === slugOrId || blog._id === slugOrId
+  ) || null;
 
 export const loadBlogs = async () => {
   if (!blogsPromise) {
@@ -28,7 +37,7 @@ export const loadBlogs = async () => {
       .get("/blogs", { params: { summary: true } })
       .then(({ data }) => {
         const publishedBlogs = data.filter((blog) => blog.published);
-        localStorage.setItem(BLOGS_CACHE_KEY, JSON.stringify(publishedBlogs));
+        writeContent(BLOGS_CACHE_KEY, publishedBlogs);
         preloadBlogImages(publishedBlogs);
         return publishedBlogs;
       })
@@ -45,5 +54,5 @@ export const prefetchBlogs = () => loadBlogs().catch(() => {});
 
 export const invalidateBlogsCache = () => {
   blogsPromise = null;
-  localStorage.removeItem(BLOGS_CACHE_KEY);
+  removeContent(BLOGS_CACHE_KEY);
 };

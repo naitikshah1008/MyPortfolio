@@ -16,7 +16,8 @@
 - Smooth animations using Framer Motion
 - 365-day contribution calendar (GitHub-style)
 - Interactive coding stats dashboard
-- Blog system with markdown support
+- Blog system
+- Loads instantly, even when the backend is asleep or down (see below)
 
 ### Admin Panel
 
@@ -89,8 +90,30 @@
 
 3. **Setup environment variables**
 
-   Create `.env` files in both `backend` and `frontend` folders.
-   See **[SETUP.md](./SETUP.md)** for detailed configuration.
+   `backend/.env`:
+
+   ```bash
+   PORT=5002
+   NODE_ENV=development
+   MONGODB_URI=mongodb+srv://...
+   JWT_SECRET=a-long-random-string
+   IMAGEKIT_PUBLIC_KEY=...
+   IMAGEKIT_PRIVATE_KEY=...
+   IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/...
+   # Optional
+   CLIENT_ORIGINS=https://your-frontend.vercel.app   # extra allowed CORS origins
+   FRONTEND_DEPLOY_HOOK_URL=...                      # rebuild frontend after admin edits
+   ADMIN_EMAIL=...                                   # only for `npm run seed`
+   ADMIN_PASSWORD=...                                # only for `npm run seed`
+   ```
+
+   `frontend/.env`:
+
+   ```bash
+   VITE_API_URL=http://localhost:5002
+   ```
+
+   Without `VITE_API_URL`, local dev uses the Vite proxy (`/api` → `localhost:5002`).
 
 4. **Start development servers**
 
@@ -106,25 +129,34 @@
 
 5. **Access the application**
    - Frontend: http://localhost:3001
-   - Backend: http://localhost:5001
+   - Backend: http://localhost:5002 (health: http://localhost:5002/api/health)
    - Admin: http://localhost:3001/admin
 
 ---
 
-## Documentation
+## Availability & Performance
 
-For complete setup and deployment instructions, see **[SETUP.md](./SETUP.md)**
+The backend runs as a Vercel serverless function, which sleeps when idle. To
+keep the site fast and up regardless:
 
-The setup guide includes:
-
-- ✅ Local development setup
-- ✅ MongoDB Atlas configuration
-- ✅ ImageKit CDN setup
-- ✅ Environment variables
-- ✅ Backend deployment (Render)
-- ✅ Frontend deployment (Vercel)
-- ✅ Network architecture explanation
-- ✅ Troubleshooting guide
+- **Built-in content snapshot.** `npm run build` first runs
+  `frontend/scripts/snapshot.mjs`, which saves the public content (homepage,
+  projects, skills, experience, blog posts) into `src/data/snapshot.json`.
+  Pages render it instantly and refresh from the API in the background, so
+  visitors see content even during a cold start or a backend outage. If the API
+  is unreachable at build time, the previous snapshot is kept; the build never
+  fails because of it. Run `npm run snapshot` to refresh it manually.
+- **Automatic rebuilds.** When `FRONTEND_DEPLOY_HOOK_URL` is set on the backend,
+  every admin change to projects, skills, experience, blogs or the profile
+  triggers a frontend rebuild (~1 minute), so the snapshot stays current.
+- **Resilient API.** The database connection is reused across requests and
+  times out quickly; if MongoDB is unreachable, requests get a `503` instead of
+  the server crashing. Missing ImageKit keys only affect uploads.
+- **Health check.** `GET /api/health` checks the API and the database
+  (`200` OK / `503` degraded). Point a free uptime monitor at it every 5–10
+  minutes to keep the backend warm and get alerted if it goes down.
+- **CDN caching.** Public API responses are cached at the edge and served stale
+  while revalidating.
 
 ---
 
@@ -132,9 +164,9 @@ The setup guide includes:
 
 ### Free Hosting ($0/month)
 
-**Backend** → [Render](https://render.com)
+**Backend** → [Vercel](https://vercel.com) (serverless function, `backend/vercel.json`)
 
-- Free tier (spins down after 15 min inactivity)
+- Free tier (sleeps when idle; see Availability & Performance)
 - Auto-deploy from GitHub
 
 **Frontend** → [Vercel](https://vercel.com)
@@ -153,25 +185,27 @@ The setup guide includes:
 - 20GB bandwidth/month free
 - Image optimization & CDN
 
-See **[SETUP.md](./SETUP.md)** for step-by-step deployment guide.
+**Frontend deploy hook:** in the frontend Vercel project, create a Deploy Hook
+(Settings → Git → Deploy Hooks) and set its URL as `FRONTEND_DEPLOY_HOOK_URL`
+on the backend project. Keep the frontend build command as `npm run build`.
 
 ---
 
 ## Security Features
 
-- ✅ JWT-based authentication
+- ✅ JWT-based authentication (single admin account; no public sign-up)
 - ✅ Password hashing with bcrypt
 - ✅ Protected admin routes
-- ✅ CORS configuration
-- ✅ Environment variable protection
-- ✅ Input validation
-- ✅ XSS protection
+- ✅ CORS allow-list
+- ✅ Rate limiting on login, contact form, newsletter and view counts
+- ✅ Input validation on the contact form; search input is escaped
+- ✅ Seed script refuses to run in production
 
 ---
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License.
 
 ---
 
@@ -190,8 +224,7 @@ Contributions are welcome! Please follow these steps:
 ## Acknowledgments
 
 - [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) - Database hosting
-- [Render](https://render.com) - Backend hosting
-- [Vercel](https://vercel.com) - Frontend hosting
+- [Vercel](https://vercel.com) - Frontend & backend hosting
 - [ImageKit](https://imagekit.io) - Image CDN
 - [Tailwind CSS](https://tailwindcss.com) - CSS framework
 - [Framer Motion](https://www.framer.com/motion/) - Animation library

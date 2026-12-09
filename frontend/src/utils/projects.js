@@ -1,5 +1,11 @@
 import api from "./api";
 import { getCachedHomepageData } from "./homepage";
+import {
+  getSnapshotValue,
+  readContent,
+  removeContent,
+  writeContent,
+} from "./contentCache";
 
 const PROJECTS_CACHE_KEY = "projects-data-v1";
 let projectsPromise;
@@ -16,26 +22,17 @@ const preloadProjectImages = (projects) => {
   });
 };
 
-export const getCachedProjects = () => {
-  try {
-    const cached = localStorage.getItem(PROJECTS_CACHE_KEY);
-    const data = cached ? JSON.parse(cached) : [];
-    return Array.isArray(data) ? data : [];
-  } catch (error) {
-    return [];
-  }
-};
+const asArray = (data) => (Array.isArray(data) ? data : null);
+
+export const getCachedProjects = () =>
+  readContent(PROJECTS_CACHE_KEY, "projects", asArray) || [];
 
 export const loadProjects = async () => {
   if (!projectsPromise) {
     projectsPromise = api
       .get("/projects", { params: { summary: true } })
       .then(({ data }) => {
-        try {
-          localStorage.setItem(PROJECTS_CACHE_KEY, JSON.stringify(data));
-        } catch {
-          // Cache writes are optional when storage is full or unavailable.
-        }
+        writeContent(PROJECTS_CACHE_KEY, data);
         preloadProjectImages(data);
         return data;
       })
@@ -50,8 +47,11 @@ export const loadProjects = async () => {
 
 export const prefetchProjects = () => loadProjects().catch(() => {});
 
+// The built-in snapshot holds full project details, so a detail page can
+// render completely even before (or without) the API responding.
 export const getCachedProject = (id) =>
   projectDetails.get(id)?.data ||
+  asArray(getSnapshotValue("projects"))?.find((project) => project._id === id) ||
   getCachedProjects().find((project) => project._id === id) ||
   getCachedHomepageData()?.featuredProjects?.find((project) => project._id === id) ||
   null;
@@ -84,5 +84,5 @@ export const invalidateProjectsCache = () => {
   projectsPromise = null;
   projectDetails.clear();
   detailRequests.clear();
-  localStorage.removeItem(PROJECTS_CACHE_KEY);
+  removeContent(PROJECTS_CACHE_KEY);
 };

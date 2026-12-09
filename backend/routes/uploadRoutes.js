@@ -25,7 +25,11 @@ const upload = multer({
     if (mimetype && extname) {
       return cb(null, true);
     }
-    cb(new Error("Invalid file type. Only images and PDFs are allowed."));
+    const error = new Error(
+      "Invalid file type. Only images, PDFs and Word documents are allowed."
+    );
+    error.status = 400;
+    cb(error);
   },
 });
 
@@ -107,10 +111,6 @@ router.post(
         "portfolio/resumes"
       );
 
-      console.log("ImageKit upload result:", result);
-      console.log("File URL:", result.url);
-      console.log("File ID:", result.fileId);
-
       // Update user's resume
       user.resume = {
         url: result.url,
@@ -121,8 +121,6 @@ router.post(
       };
 
       await user.save();
-
-      console.log("Resume saved to user:", user.resume);
 
       res.json({
         url: result.url,

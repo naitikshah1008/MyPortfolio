@@ -1,36 +1,22 @@
 import express from "express";
 import { body } from "express-validator";
 import {
-  registerUser,
   loginUser,
   getUserProfile,
   updateUserProfile,
   changePassword,
 } from "../controllers/authController.js";
 import { protect } from "../middleware/auth.js";
+import { loginLimiter } from "../middleware/rateLimit.js";
 
 const router = express.Router();
-
-// @route   POST /api/auth/register
-// @desc    Register a new user
-// @access  Public
-router.post(
-  "/register",
-  [
-    body("name").notEmpty().withMessage("Name is required"),
-    body("email").isEmail().withMessage("Please enter a valid email"),
-    body("password")
-      .isLength({ min: 6 })
-      .withMessage("Password must be at least 6 characters"),
-  ],
-  registerUser
-);
 
 // @route   POST /api/auth/login
 // @desc    Login user & get token
 // @access  Public
 router.post(
   "/login",
+  loginLimiter,
   [
     body("email").isEmail().withMessage("Please enter a valid email"),
     body("password").notEmpty().withMessage("Password is required"),

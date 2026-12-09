@@ -9,6 +9,16 @@ import connectDB from "../config/db.js";
 dotenv.config();
 
 const seedData = async () => {
+  if (process.env.NODE_ENV === "production") {
+    console.error("❌ Refusing to seed: this deletes all users and content. Unset NODE_ENV=production to run it against a dev database.");
+    process.exit(1);
+  }
+
+  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
+    console.error("❌ Set ADMIN_EMAIL and ADMIN_PASSWORD in .env before seeding.");
+    process.exit(1);
+  }
+
   try {
     await connectDB();
 
@@ -23,8 +33,8 @@ const seedData = async () => {
     // Create admin user
     const admin = await User.create({
       name: "Admin",
-      email: process.env.ADMIN_EMAIL || "admin@portfolio.com",
-      password: process.env.ADMIN_PASSWORD || "admin123",
+      email: process.env.ADMIN_EMAIL,
+      password: process.env.ADMIN_PASSWORD,
       role: "admin",
       avatar:
         "https://ui-avatars.com/api/?name=Admin&background=3B82F6&color=fff",

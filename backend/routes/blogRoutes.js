@@ -8,8 +8,12 @@ import {
   incrementViews,
 } from "../controllers/blogController.js";
 import { protect, admin } from "../middleware/auth.js";
+import { viewsLimiter } from "../middleware/rateLimit.js";
+import { validateObjectId } from "../middleware/validateObjectId.js";
 
 const router = express.Router();
+
+router.param("id", validateObjectId);
 
 // @route   GET /api/blogs
 // @desc    Get all blogs
@@ -29,7 +33,7 @@ router.get("/:slug", getBlogBySlug);
 // @route   POST /api/blogs/:id/views
 // @desc    Increment blog views
 // @access  Public
-router.post("/:id/views", incrementViews);
+router.post("/:id/views", viewsLimiter, incrementViews);
 
 // @route   POST /api/blogs
 // @desc    Create a blog

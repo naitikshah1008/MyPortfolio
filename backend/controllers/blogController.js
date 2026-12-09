@@ -1,5 +1,6 @@
 import Blog from "../models/Blog.js";
 import { setCollectionCacheHeaders } from "../utils/cache.js";
+import { escapeRegex } from "../utils/escapeRegex.js";
 
 // @desc    Get all blogs
 // @route   GET /api/blogs
@@ -17,10 +18,11 @@ export const getBlogs = async (req, res) => {
     if (category) filter.category = category;
     if (tag) filter.tags = { $in: [tag] };
     if (search) {
+      const pattern = escapeRegex(search);
       filter.$or = [
-        { title: { $regex: search, $options: "i" } },
-        { excerpt: { $regex: search, $options: "i" } },
-        { tags: { $in: [new RegExp(search, "i")] } },
+        { title: { $regex: pattern, $options: "i" } },
+        { excerpt: { $regex: pattern, $options: "i" } },
+        { tags: { $in: [new RegExp(pattern, "i")] } },
       ];
     }
 

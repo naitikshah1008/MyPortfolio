@@ -1,5 +1,6 @@
 import Project from "../models/Project.js";
 import { setCollectionCacheHeaders } from "../utils/cache.js";
+import { escapeRegex } from "../utils/escapeRegex.js";
 
 // @desc    Get all projects
 // @route   GET /api/projects
@@ -13,10 +14,11 @@ export const getProjects = async (req, res) => {
     if (category) filter.category = category;
     if (featured) filter.featured = featured === "true";
     if (search) {
+      const pattern = escapeRegex(search);
       filter.$or = [
-        { title: { $regex: search, $options: "i" } },
-        { description: { $regex: search, $options: "i" } },
-        { tags: { $in: [new RegExp(search, "i")] } },
+        { title: { $regex: pattern, $options: "i" } },
+        { description: { $regex: pattern, $options: "i" } },
+        { tags: { $in: [new RegExp(pattern, "i")] } },
       ];
     }
 

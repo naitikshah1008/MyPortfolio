@@ -24,6 +24,7 @@ const Blog = lazy(loadBlogPage);
 const BlogDetail = lazy(() => import("./pages/BlogDetail"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Login = lazy(() => import("./pages/Login"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Admin Pages
 const AdminLayout = lazy(() => import("./layouts/AdminLayout"));
@@ -92,7 +93,7 @@ function App() {
 
           {/* 404 - Catch all */}
           <Route path="*" element={<MainLayout />}>
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </Suspense>

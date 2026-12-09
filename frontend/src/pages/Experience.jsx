@@ -25,7 +25,10 @@ const Experience = () => {
   useEffect(() => {
     loadExperiences()
       .then(setExperiences)
-      .catch(() => toast.error("Failed to load experiences"))
+      .catch(() => {
+        // Keep showing saved content quietly if the refresh fails.
+        if (experiences.length === 0) toast.error("Failed to load experiences");
+      })
       .finally(() => setLoading(false));
   }, []);
 

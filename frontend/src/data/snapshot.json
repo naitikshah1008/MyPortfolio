@@ -1,0 +1,1205 @@
+{
+  "homepage": {
+    "generatedAt": "2026-12-09T09:34:41.851Z",
+    "value": {
+      "ownerProfile": {
+        "_id": "69631de132b02958c10bf775",
+        "name": "Naitik Shah",
+        "email": "naitikshah1812@gmail.com",
+        "profileImage": {
+          "url": "https://ik.imagekit.io/oatualrih/portfolio/profile/photo_4_DOIJFdaz_.png",
+          "fileId": "6a518f825c7cd75eb84c4470",
+          "filename": "photo_4_DOIJFdaz_.png"
+        },
+        "title": "Full Stack Developer",
+        "roles": [
+          "Full Stack Developer",
+          "Web Developer",
+          "Software Engineer"
+        ],
+        "bio": "I’m Naitik Shah, a Software Engineer who builds full-stack products across user interfaces, backend services, data workflows, and AI-powered features. I focus on clean architecture, fast user experiences, and reliable systems that are practical to ship and maintain.",
+        "github": "naitikshah1008",
+        "linkedin": "naitik1008",
+        "resume": {
+          "url": "https://ik.imagekit.io/oatualrih/portfolio/resumes/resume_b_rlIodn-vB.pdf",
+          "fileId": "6a0a69f15c7cd75eb8d745c4",
+          "filename": "resume_b_rlIodn-vB.pdf",
+          "format": "non-image",
+          "thumbnailUrl": ""
+        },
+        "codingProfiles": {
+          "leetcode": "",
+          "codechef": "",
+          "codeforces": "",
+          "hackerrank": ""
+        },
+        "hackerrank": "naitikshah053"
+      },
+      "featuredProjects": [
+        {
+          "_id": "6a53ececb8edbcac90f88b30",
+          "title": "JewelFlow",
+          "description": "JewelFlow is a full-stack jewelry retail management platform for inventory, customers, gold rates, pricing, invoicing, sales, user access control, audit tracking, printable labels, and business dashboards. Built with React and TypeScript on the frontend and Spring Boot with PostgreSQL on the backend.",
+          "fullDescription": "",
+          "image": "https://ik.imagekit.io/oatualrih/portfolio/images/Screenshot_2026-07-12_at_12.13.01â__PM_y5b4Xp0E3.png",
+          "images": [],
+          "techStack": [
+            "Java 17",
+            "Spring Boot",
+            "Spring Security",
+            "JWT",
+            "PostgreSQL",
+            "Flyway",
+            "REST APIs",
+            "Maven",
+            "React",
+            "TypeScript",
+            "Vite",
+            "Docker",
+            "HTML5",
+            "CSS3"
+          ],
+          "category": "full-stack systems",
+          "links": {
+            "github": "https://github.com/naitikshah1008/JewelFlow",
+            "live": "",
+            "demo": ""
+          },
+          "featured": true,
+          "order": 0,
+          "status": "completed",
+          "projectDate": "2026-05-15T00:00:00.000Z",
+          "tags": [],
+          "createdAt": "2026-07-12T19:37:16.065Z",
+          "updatedAt": "2026-07-12T19:37:16.065Z",
+          "__v": 0
+        },
+        {
+          "_id": "696325041a0f1189f692c33c",
+          "title": "CalSync-AI",
+          "description": "A local-first, privacy-focused AI productivity system that transforms learning goals into structured plans and optimized schedules, then syncs them directly with Google Calendar. It uses a local LLM to analyze user availability, generate conflict-free schedules, and automate real-world execution. The system is fully containerized and designed for modular, scalable development.",
+          "fullDescription": "",
+          "image": "https://ik.imagekit.io/oatualrih/portfolio/images/Screenshot_2026-07-12_at_12.07.43â__PM_WyHkWgiYz.png",
+          "images": [],
+          "techStack": [
+            "Go",
+            "Python (FastAPI)",
+            "Ollama (Local LLM)",
+            "Google Calendar API",
+            "Docker"
+          ],
+          "category": "web application",
+          "links": {
+            "github": "https://github.com/naitikshah1008/CalSync-AI",
+            "live": "https://www.loom.com/share/ba79a135d1ec47cd8058117ee35e81e6",
+            "demo": ""
+          },
+          "featured": true,
+          "order": 0,
+          "status": "completed",
+          "tags": [],
+          "createdAt": "2026-01-11T04:20:20.059Z",
+          "updatedAt": "2026-07-12T19:08:04.336Z",
+          "__v": 0,
+          "projectDate": "2026-03-18T00:00:00.000Z"
+        },
+        {
+          "_id": "696324a21a0f1189f692c337",
+          "title": "Real-Time System Monitoring",
+          "description": "Designed and implemented a real-time system monitoring platform that ingests streaming system metrics via Kafka, processes them using rolling statistics, and detects anomalies using an EWMA + 3σ model. The system computes anomaly signals in near real time, persists results in PostgreSQL, and visualizes them through Grafana dashboards. The architecture is containerized with Docker and supports scalable, low-latency monitoring across multiple services.",
+          "fullDescription": "",
+          "image": "https://ik.imagekit.io/oatualrih/portfolio/images/image_7r502PjzZ.png",
+          "images": [],
+          "techStack": [
+            "Python",
+            "Apache Kafka",
+            "Apache Flink (PyFlink)",
+            "Docker",
+            "PostgreSQL/TimescaleDB",
+            "Grafana",
+            "EWMA-based anomaly detection"
+          ],
+          "category": "web applications",
+          "links": {
+            "github": "https://github.com/naitikshah1008/Real-Time-System-Monitoring-with-AI-Prediction",
+            "live": "",
+            "demo": ""
+          },
+          "featured": true,
+          "order": 0,
+          "status": "completed",
+          "tags": [],
+          "createdAt": "2026-01-11T04:18:42.845Z",
+          "updatedAt": "2026-07-12T21:05:57.980Z",
+          "__v": 0,
+          "projectDate": "2025-09-28T00:00:00.000Z"
+        }
+      ],
+      "skills": [
+        {
+          "_id": "696326831a0f1189f692c368",
+          "name": "AWS",
+          "category": "cloud & devops",
+          "level": 80,
+          "icon": "",
+          "color": "#0061ff",
+          "order": 0,
+          "description": "",
+          "createdAt": "2026-01-11T04:26:43.291Z",
+          "updatedAt": "2026-03-24T22:26:03.766Z",
+          "__v": 0
+        },
+        {
+          "_id": "696326501a0f1189f692c360",
+          "name": "MySQL",
+          "category": "database",
+          "level": 80,
+          "icon": "",
+          "color": "#e32400",
+          "order": 0,
+          "description": "",
+          "createdAt": "2026-01-11T04:25:52.803Z",
+          "updatedAt": "2026-01-11T04:30:53.235Z",
+          "__v": 0
+        },
+        {
+          "_id": "696326d51a0f1189f692c37c",
+          "name": "PyTorch",
+          "category": "ml/ai",
+          "level": 85,
+          "icon": "",
+          "color": "#9a244f",
+          "order": 0,
+          "description": "",
+          "createdAt": "2026-01-11T04:28:05.529Z",
+          "updatedAt": "2026-03-24T22:26:10.998Z",
+          "__v": 0
+        },
+        {
+          "_id": "696327011a0f1189f692c384",
+          "name": "Kafka",
+          "category": "distributed systems",
+          "level": 80,
+          "icon": "",
+          "color": "#ff40ff",
+          "order": 0,
+          "description": "",
+          "createdAt": "2026-01-11T04:28:49.301Z",
+          "updatedAt": "2026-03-24T22:27:13.935Z",
+          "__v": 0
+        },
+        {
+          "_id": "6963261f1a0f1189f692c354",
+          "name": "Angular",
+          "category": "frontend",
+          "level": 85,
+          "icon": "",
+          "color": "#ffaa00",
+          "order": 0,
+          "description": "",
+          "createdAt": "2026-01-11T04:25:03.273Z",
+          "updatedAt": "2026-03-24T22:27:26.901Z",
+          "__v": 0
+        },
+        {
+          "_id": "696326eb1a0f1189f692c380",
+          "name": "TensorFlow",
+          "category": "ml/ai",
+          "level": 85,
+          "icon": "",
+          "color": "#9929bd",
+          "order": 0,
+          "description": "",
+          "createdAt": "2026-01-11T04:28:27.052Z",
+          "updatedAt": "2026-03-24T22:26:19.606Z",
+          "__v": 0
+        },
+        {
+          "_id": "696326701a0f1189f692c364",
+          "name": "Git",
+          "category": "tools & infrastructure",
+          "level": 85,
+          "icon": "",
+          "color": "#77bb41",
+          "order": 0,
+          "description": "",
+          "createdAt": "2026-01-11T04:26:24.975Z",
+          "updatedAt": "2026-03-24T22:26:58.232Z",
+          "__v": 0
+        },
+        {
+          "_id": "696326311a0f1189f692c358",
+          "name": "HTML",
+          "category": "frontend",
+          "level": 85,
+          "icon": "",
+          "color": "#5e30eb",
+          "order": 0,
+          "description": "",
+          "createdAt": "2026-01-11T04:25:21.692Z",
+          "updatedAt": "2026-01-11T04:25:26.443Z",
+          "__v": 0
+        }
+      ],
+      "codingProfiles": [],
+      "stats": {
+        "totalProjects": 10,
+        "yearsExperience": 4
+      }
+    }
+  },
+  "projects": {
+    "generatedAt": "2026-12-09T09:34:41.810Z",
+    "value": [
+      {
+        "_id": "6a53ececb8edbcac90f88b30",
+        "title": "JewelFlow",
+        "description": "JewelFlow is a full-stack jewelry retail management platform for inventory, customers, gold rates, pricing, invoicing, sales, user access control, audit tracking, printable labels, and business dashboards. Built with React and TypeScript on the frontend and Spring Boot with PostgreSQL on the backend.",
+        "fullDescription": "",
+        "image": "https://ik.imagekit.io/oatualrih/portfolio/images/Screenshot_2026-07-12_at_12.13.01â__PM_y5b4Xp0E3.png",
+        "images": [],
+        "techStack": [
+          "Java 17",
+          "Spring Boot",
+          "Spring Security",
+          "JWT",
+          "PostgreSQL",
+          "Flyway",
+          "REST APIs",
+          "Maven",
+          "React",
+          "TypeScript",
+          "Vite",
+          "Docker",
+          "HTML5",
+          "CSS3"
+        ],
+        "category": "full-stack systems",
+        "links": {
+          "github": "https://github.com/naitikshah1008/JewelFlow",
+          "live": "",
+          "demo": ""
+        },
+        "featured": true,
+        "order": 0,
+        "status": "completed",
+        "projectDate": "2026-05-15T00:00:00.000Z",
+        "tags": [],
+        "createdAt": "2026-07-12T19:37:16.065Z",
+        "updatedAt": "2026-07-12T19:37:16.065Z",
+        "__v": 0
+      },
+      {
+        "_id": "69e3d1e3a092c88d4dc06543",
+        "title": "Live Sports Intelligence",
+        "description": "Live Sports Intelligence is a real-time video analytics system that detects key events from live or recorded sports footage and automatically generates highlight clips. It uses computer vision to track scoreboard changes, processes events through an event-driven backend, and delivers instant highlights via an interactive dashboard, simulating a broadcast-scale sports intelligence pipeline.",
+        "fullDescription": "",
+        "image": "https://ik.imagekit.io/oatualrih/portfolio/images/Screenshot_2026-07-12_at_2.05.11â__PM_GJXR23hVN.png",
+        "images": [],
+        "techStack": [
+          "Python (OpenCV",
+          "YOLO",
+          "PyTorch)",
+          "Spring Boot (Backend APIs)",
+          "React.js (Frontend Dashboard)",
+          "Apache Kafka (Event Streaming)",
+          "PostgreSQL (Data Storage)",
+          "FFmpeg (Video Processing & Clip Generation)",
+          "Docker (Containerization)"
+        ],
+        "category": "web applications",
+        "links": {
+          "github": "https://github.com/naitikshah1008/Live-Sports-Intelligence",
+          "live": "",
+          "demo": ""
+        },
+        "featured": false,
+        "order": 0,
+        "status": "completed",
+        "projectDate": "2026-04-18T00:00:00.000Z",
+        "tags": [],
+        "createdAt": "2026-04-18T18:48:03.498Z",
+        "updatedAt": "2026-07-12T21:06:03.980Z",
+        "__v": 0
+      },
+      {
+        "_id": "69c4bdd31a2cb1e75641cd15",
+        "title": "Smart Reply Assistant",
+        "description": "A lightweight macOS desktop app that generates smart, human-like replies for any conversation using a local LLM.\n\nThis tool acts as a smart reply assistant (not an auto-bot), helping you quickly craft context-aware responses for chats, messages, emails, and more.",
+        "fullDescription": "",
+        "image": "https://ik.imagekit.io/oatualrih/portfolio/images/ux_1BQNPf226.png",
+        "images": [],
+        "techStack": [
+          "Python (Tkinter)",
+          "LLaMA 3",
+          "natural-language-processing",
+          "Ollama (local LLM runtime)",
+          "Requests (HTTP client)"
+        ],
+        "category": "web application",
+        "links": {
+          "github": "https://github.com/naitikshah1008/smart-reply-assistant",
+          "live": ""
+        },
+        "featured": false,
+        "order": 0,
+        "status": "completed",
+        "projectDate": "2026-03-25T00:00:00.000Z",
+        "tags": [],
+        "createdAt": "2026-03-26T05:02:11.105Z",
+        "updatedAt": "2026-04-18T18:48:55.405Z",
+        "__v": 0
+      },
+      {
+        "_id": "696325041a0f1189f692c33c",
+        "title": "CalSync-AI",
+        "description": "A local-first, privacy-focused AI productivity system that transforms learning goals into structured plans and optimized schedules, then syncs them directly with Google Calendar. It uses a local LLM to analyze user availability, generate conflict-free schedules, and automate real-world execution. The system is fully containerized and designed for modular, scalable development.",
+        "fullDescription": "",
+        "image": "https://ik.imagekit.io/oatualrih/portfolio/images/Screenshot_2026-07-12_at_12.07.43â__PM_WyHkWgiYz.png",
+        "images": [],
+        "techStack": [
+          "Go",
+          "Python (FastAPI)",
+          "Ollama (Local LLM)",
+          "Google Calendar API",
+          "Docker"
+        ],
+        "category": "web application",
+        "links": {
+          "github": "https://github.com/naitikshah1008/CalSync-AI",
+          "live": "https://www.loom.com/share/ba79a135d1ec47cd8058117ee35e81e6",
+          "demo": ""
+        },
+        "featured": true,
+        "order": 0,
+        "status": "completed",
+        "tags": [],
+        "createdAt": "2026-01-11T04:20:20.059Z",
+        "updatedAt": "2026-07-12T19:08:04.336Z",
+        "__v": 0,
+        "projectDate": "2026-03-18T00:00:00.000Z"
+      },
+      {
+        "_id": "6963257c1a0f1189f692c341",
+        "title": "Dynamic Developer Portfolio",
+        "description": "A cutting-edge developer portfolio website built on the MERN stack, offering full content management through an admin dashboard. Unlike traditional static portfolios, this version lets you update projects, skills, and experiences live without touching the code.\n\nKey Features:\n.Real-time content editing from admin panel.\n.Dynamic sections for projects, blogs, and achievements.\n.Integrated GitHub & LinkedIn APIs for live stats.\n.Minimal yet futuristic UI using Neue Machina-inspired typography.",
+        "fullDescription": "",
+        "image": "https://ik.imagekit.io/oatualrih/portfolio/images/Screenshot_2026-07-10_at_6.27.13â__PM_bUhymh3SF.png",
+        "images": [],
+        "techStack": [
+          "React.js",
+          "Node.js",
+          "JWT Authentication",
+          "Express",
+          "MongoDB",
+          "TailwindCSS",
+          "Axios"
+        ],
+        "category": "web",
+        "links": {
+          "github": "https://github.com/naitikshah1008/MyPortfolio",
+          "live": "https://my-portfolio-khaki-eight-80.vercel.app/",
+          "demo": ""
+        },
+        "featured": false,
+        "order": 0,
+        "status": "completed",
+        "tags": [],
+        "createdAt": "2026-01-11T04:22:20.689Z",
+        "updatedAt": "2026-07-11T01:27:28.102Z",
+        "__v": 3,
+        "projectDate": "2026-01-10T00:00:00.000Z"
+      },
+      {
+        "_id": "696324a21a0f1189f692c337",
+        "title": "Real-Time System Monitoring",
+        "description": "Designed and implemented a real-time system monitoring platform that ingests streaming system metrics via Kafka, processes them using rolling statistics, and detects anomalies using an EWMA + 3σ model. The system computes anomaly signals in near real time, persists results in PostgreSQL, and visualizes them through Grafana dashboards. The architecture is containerized with Docker and supports scalable, low-latency monitoring across multiple services.",
+        "fullDescription": "",
+        "image": "https://ik.imagekit.io/oatualrih/portfolio/images/image_7r502PjzZ.png",
+        "images": [],
+        "techStack": [
+          "Python",
+          "Apache Kafka",
+          "Apache Flink (PyFlink)",
+          "Docker",
+          "PostgreSQL/TimescaleDB",
+          "Grafana",
+          "EWMA-based anomaly detection"
+        ],
+        "category": "web applications",
+        "links": {
+          "github": "https://github.com/naitikshah1008/Real-Time-System-Monitoring-with-AI-Prediction",
+          "live": "",
+          "demo": ""
+        },
+        "featured": true,
+        "order": 0,
+        "status": "completed",
+        "tags": [],
+        "createdAt": "2026-01-11T04:18:42.845Z",
+        "updatedAt": "2026-07-12T21:05:57.980Z",
+        "__v": 0,
+        "projectDate": "2025-09-28T00:00:00.000Z"
+      },
+      {
+        "_id": "69643b304828c9590df7ef8f",
+        "title": "Generating Code From A Graphical User Interface Screenshot",
+        "description": "PyTorch implementation of pix2code that trains a CNN+RNN model to convert GUI screenshots into a DSL token sequence, plus compiler scripts that turn the generated DSL into HTML, iOS storyboard, or Android XML using JSON mappings and sample datasets in dataset/.",
+        "fullDescription": "",
+        "image": "https://ik.imagekit.io/oatualrih/portfolio/images/FD310A86-FFB7-4A92-BEDD-5A1DA4B52045_rmWcN_m2q.png",
+        "images": [],
+        "techStack": [
+          "Python",
+          "PyTorch",
+          "NumPy",
+          "Pillow",
+          "Jupyter"
+        ],
+        "category": "ai/ml",
+        "links": {
+          "github": "https://github.com/naitikshah1008/Generating-Code-From-A-Graphical-User-Interface-Screenshot",
+          "live": "",
+          "demo": ""
+        },
+        "featured": false,
+        "order": 0,
+        "status": "completed",
+        "projectDate": "2025-06-05T00:00:00.000Z",
+        "tags": [],
+        "createdAt": "2026-01-12T00:07:12.706Z",
+        "updatedAt": "2026-01-12T00:07:12.706Z",
+        "__v": 0
+      },
+      {
+        "_id": "696322ff1a0f1189f692c32d",
+        "title": "Sentiment Classification",
+        "description": "Sentiment classification coursework/project using Jupyter notebooks and a Python training script; it loads text datasets, builds sparse vectors and word-embedding features, and evaluates classic ML models (perceptron, k-NN, SVM), with CSV submissions/predictions included.",
+        "fullDescription": "",
+        "image": "https://ik.imagekit.io/oatualrih/portfolio/images/SentimentAnalysis_C1nV2o1XZ.png",
+        "images": [],
+        "techStack": [
+          "Python",
+          "Jupyter Notebook",
+          "NumPy",
+          "pandas",
+          "scikit-learn",
+          "Gensim",
+          "Matplotlib"
+        ],
+        "category": "ai/ml",
+        "links": {
+          "github": "",
+          "live": ""
+        },
+        "featured": false,
+        "order": 0,
+        "status": "completed",
+        "tags": [],
+        "createdAt": "2026-01-11T04:11:43.406Z",
+        "updatedAt": "2026-01-11T05:07:48.095Z",
+        "__v": 0,
+        "projectDate": "2025-02-17T00:00:00.000Z"
+      },
+      {
+        "_id": "696322951a0f1189f692c328",
+        "title": "Cryo EM Visualization Analysis",
+        "description": "A scientific visualization project for Cryo‑EM image analysis that converts grayscale PNG slices into PLY scalar-field meshes, renders them with OpenGL, and computes topology/contours (critical points, isolines, Morse‑Smale features) including a ParaView/TTK pipeline for persistence-based simplification.",
+        "fullDescription": "",
+        "image": "https://ik.imagekit.io/oatualrih/portfolio/images/CryoEM_zFxzDwxhk.png",
+        "images": [],
+        "techStack": [
+          "C++",
+          "CMake",
+          "OpenGL",
+          "Python"
+        ],
+        "category": "scientific visualization",
+        "links": {
+          "github": "https://github.com/naitikshah1008/CRYO-EM-VISUALIZATION-ANALYSIS",
+          "live": ""
+        },
+        "featured": false,
+        "order": 0,
+        "status": "completed",
+        "tags": [],
+        "createdAt": "2026-01-11T04:09:57.691Z",
+        "updatedAt": "2026-01-11T23:51:22.146Z",
+        "__v": 1,
+        "projectDate": "2025-01-20T00:00:00.000Z"
+      },
+      {
+        "_id": "696323cf1a0f1189f692c332",
+        "title": "Augmented Reality Based Menu Application",
+        "description": "Built a tablet-based augmented reality mobile application that digitizes restaurant menus by allowing customers to visualize dishes in interactive 3D before ordering. The system uses AR to accurately represent portion sizes and ingredient placement, improving customer trust and decision-making. Backend services manage menu data and updates to support a seamless and responsive dining experience.",
+        "fullDescription": "",
+        "image": "https://ik.imagekit.io/oatualrih/portfolio/images/ARmenuApp_70dXJd_mq.png",
+        "images": [],
+        "techStack": [
+          "nity",
+          "Vuforia",
+          "Photogrammetry",
+          "PHP",
+          "MySQL"
+        ],
+        "category": "mobile application",
+        "links": {
+          "github": "",
+          "live": "https://www.irjet.net/archives/V9/i10/IRJET-V9I1010.pdf",
+          "demo": ""
+        },
+        "featured": false,
+        "order": 0,
+        "status": "completed",
+        "tags": [],
+        "createdAt": "2026-01-11T04:15:11.615Z",
+        "updatedAt": "2026-07-12T19:10:23.289Z",
+        "__v": 0,
+        "projectDate": "2022-01-18T00:00:00.000Z"
+      }
+    ]
+  },
+  "skills": {
+    "generatedAt": "2026-12-09T09:34:41.162Z",
+    "value": [
+      {
+        "_id": "6a99099fffa1332fbf7860e3",
+        "name": "Webhooks",
+        "category": "backend & apis",
+        "level": 75,
+        "icon": "",
+        "color": "#f73b57",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-09-03T05:46:07.038Z",
+        "updatedAt": "2026-09-03T05:46:07.038Z",
+        "__v": 0
+      },
+      {
+        "_id": "6a99096affa1332fbf7860df",
+        "name": "PostgreSQL",
+        "category": "data & storage",
+        "level": 80,
+        "icon": "",
+        "color": "#513bf7",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-09-03T05:45:14.783Z",
+        "updatedAt": "2026-09-03T05:45:14.783Z",
+        "__v": 0
+      },
+      {
+        "_id": "6a990917ffa1332fbf7860d7",
+        "name": "Spring Boot",
+        "category": "backend & apis",
+        "level": 85,
+        "icon": "",
+        "color": "#f7573b",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-09-03T05:43:51.330Z",
+        "updatedAt": "2026-09-03T05:43:51.330Z",
+        "__v": 0
+      },
+      {
+        "_id": "6a9908c9ffa1332fbf7860cb",
+        "name": "Ruby",
+        "category": "languages",
+        "level": 85,
+        "icon": "",
+        "color": "#ce3bf7",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-09-03T05:42:33.580Z",
+        "updatedAt": "2026-09-03T05:42:33.580Z",
+        "__v": 0
+      },
+      {
+        "_id": "6a990898ffa1332fbf7860c3",
+        "name": "Sidekiq",
+        "category": "backend & apis",
+        "level": 80,
+        "icon": "",
+        "color": "#99f73b",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-09-03T05:41:44.560Z",
+        "updatedAt": "2026-09-03T05:41:51.998Z",
+        "__v": 0
+      },
+      {
+        "_id": "6a990887ffa1332fbf7860bf",
+        "name": "Ruby on Rails",
+        "category": "backend & apis",
+        "level": 85,
+        "icon": "",
+        "color": "#3b82f6",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-09-03T05:41:27.094Z",
+        "updatedAt": "2026-09-03T05:41:27.094Z",
+        "__v": 0
+      },
+      {
+        "_id": "6970163c1dff3aad634769d6",
+        "name": "Kubernetes",
+        "category": "tools & infrastructure",
+        "level": 70,
+        "icon": "",
+        "color": "#d83bf7",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-20T23:56:44.254Z",
+        "updatedAt": "2026-01-20T23:57:25.308Z",
+        "__v": 0
+      },
+      {
+        "_id": "6963279a1a0f1189f692c3a0",
+        "name": "C++",
+        "category": "languages",
+        "level": 85,
+        "icon": "",
+        "color": "#008cb4",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:31:22.241Z",
+        "updatedAt": "2026-03-24T07:19:21.095Z",
+        "__v": 0
+      },
+      {
+        "_id": "696327751a0f1189f692c398",
+        "name": "Java",
+        "category": "languages",
+        "level": 95,
+        "icon": "",
+        "color": "#9a244f",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:30:45.615Z",
+        "updatedAt": "2026-03-24T07:19:10.839Z",
+        "__v": 0
+      },
+      {
+        "_id": "6963275b1a0f1189f692c394",
+        "name": "Go",
+        "category": "languages",
+        "level": 80,
+        "icon": "",
+        "color": "#7b219f",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:30:19.121Z",
+        "updatedAt": "2026-03-24T07:29:40.750Z",
+        "__v": 0
+      },
+      {
+        "_id": "6963274d1a0f1189f692c390",
+        "name": "Python",
+        "category": "languages",
+        "level": 80,
+        "icon": "",
+        "color": "#f5ec00",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:30:05.084Z",
+        "updatedAt": "2026-01-11T04:30:05.084Z",
+        "__v": 0
+      },
+      {
+        "_id": "696327011a0f1189f692c384",
+        "name": "Kafka",
+        "category": "distributed systems",
+        "level": 80,
+        "icon": "",
+        "color": "#ff40ff",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:28:49.301Z",
+        "updatedAt": "2026-03-24T22:27:13.935Z",
+        "__v": 0
+      },
+      {
+        "_id": "696326eb1a0f1189f692c380",
+        "name": "TensorFlow",
+        "category": "ml/ai",
+        "level": 85,
+        "icon": "",
+        "color": "#9929bd",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:28:27.052Z",
+        "updatedAt": "2026-03-24T22:26:19.606Z",
+        "__v": 0
+      },
+      {
+        "_id": "696326d51a0f1189f692c37c",
+        "name": "PyTorch",
+        "category": "ml/ai",
+        "level": 85,
+        "icon": "",
+        "color": "#9a244f",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:28:05.529Z",
+        "updatedAt": "2026-03-24T22:26:10.998Z",
+        "__v": 0
+      },
+      {
+        "_id": "696326831a0f1189f692c368",
+        "name": "AWS",
+        "category": "cloud & devops",
+        "level": 80,
+        "icon": "",
+        "color": "#0061ff",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:26:43.291Z",
+        "updatedAt": "2026-03-24T22:26:03.766Z",
+        "__v": 0
+      },
+      {
+        "_id": "696326701a0f1189f692c364",
+        "name": "Git",
+        "category": "tools & infrastructure",
+        "level": 85,
+        "icon": "",
+        "color": "#77bb41",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:26:24.975Z",
+        "updatedAt": "2026-03-24T22:26:58.232Z",
+        "__v": 0
+      },
+      {
+        "_id": "696326501a0f1189f692c360",
+        "name": "MySQL",
+        "category": "database",
+        "level": 80,
+        "icon": "",
+        "color": "#e32400",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:25:52.803Z",
+        "updatedAt": "2026-01-11T04:30:53.235Z",
+        "__v": 0
+      },
+      {
+        "_id": "696326311a0f1189f692c358",
+        "name": "HTML",
+        "category": "frontend",
+        "level": 85,
+        "icon": "",
+        "color": "#5e30eb",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:25:21.692Z",
+        "updatedAt": "2026-01-11T04:25:26.443Z",
+        "__v": 0
+      },
+      {
+        "_id": "6963261f1a0f1189f692c354",
+        "name": "Angular",
+        "category": "frontend",
+        "level": 85,
+        "icon": "",
+        "color": "#ffaa00",
+        "order": 0,
+        "description": "",
+        "createdAt": "2026-01-11T04:25:03.273Z",
+        "updatedAt": "2026-03-24T22:27:26.901Z",
+        "__v": 0
+      },
+      {
+        "_id": "69631de232b02958c10bf77b",
+        "name": "React",
+        "category": "frontend",
+        "level": 80,
+        "icon": "react",
+        "color": "#61DAFB",
+        "order": 1,
+        "description": "",
+        "__v": 0,
+        "createdAt": "2026-01-11T03:49:54.001Z",
+        "updatedAt": "2026-01-11T04:27:17.297Z"
+      },
+      {
+        "_id": "69631de232b02958c10bf77c",
+        "name": "Node.js",
+        "category": "backend & apis",
+        "level": 80,
+        "icon": "nodejs",
+        "color": "#68A063",
+        "order": 2,
+        "description": "",
+        "__v": 0,
+        "createdAt": "2026-01-11T03:49:54.001Z",
+        "updatedAt": "2026-09-03T05:44:31.015Z"
+      },
+      {
+        "_id": "69631de232b02958c10bf77d",
+        "name": "TypeScript",
+        "category": "frontend",
+        "level": 80,
+        "icon": "typescript",
+        "color": "#3178C6",
+        "order": 3,
+        "description": "",
+        "__v": 0,
+        "createdAt": "2026-01-11T03:49:54.001Z",
+        "updatedAt": "2026-01-11T03:49:54.001Z"
+      },
+      {
+        "_id": "69631de232b02958c10bf77e",
+        "name": "MongoDB",
+        "category": "database",
+        "level": 80,
+        "icon": "mongodb",
+        "color": "#47A248",
+        "order": 4,
+        "description": "",
+        "__v": 0,
+        "createdAt": "2026-01-11T03:49:54.001Z",
+        "updatedAt": "2026-03-24T07:30:16.976Z"
+      },
+      {
+        "_id": "69631de232b02958c10bf77f",
+        "name": "Docker",
+        "category": "distributed systems",
+        "level": 85,
+        "icon": "docker",
+        "color": "#2496ED",
+        "order": 7,
+        "description": "",
+        "__v": 0,
+        "createdAt": "2026-01-11T03:49:54.001Z",
+        "updatedAt": "2026-03-24T07:30:09.453Z"
+      }
+    ]
+  },
+  "experiences": {
+    "generatedAt": "2026-12-09T09:34:41.169Z",
+    "value": [
+      {
+        "_id": "6a990565ffa1332fbf78608d",
+        "title": "Software Engineer",
+        "subtitle": "",
+        "category": "work",
+        "organization": "Stripe",
+        "location": "San Francisco, CA",
+        "startDate": "2026-05-05T00:00:00.000Z",
+        "endDate": null,
+        "current": true,
+        "description": "Developing production backend services for Smart Disputes using Ruby, asynchronous processing, provider APIs, and webhook-driven workflows.",
+        "technologies": [
+          "Ruby",
+          "REST APIs",
+          "Webhooks",
+          "Asynchronous Processing",
+          "Idempotency",
+          "Retry Handling",
+          "Observability",
+          "Integration Testing"
+        ],
+        "achievements": [
+          "Launched a Ruby service for dispute-evidence retrieval across API, async job, and webhook workflows.",
+          "Implemented bounded retries, timeout handling, signature verification, and idempotent event processing.",
+          "Added structured logs, metrics, and alerts to improve failure diagnosis and production reliability."
+        ],
+        "icon": "",
+        "order": 0,
+        "createdAt": "2026-09-03T05:28:05.271Z",
+        "updatedAt": "2026-09-03T05:38:32.300Z",
+        "__v": 0
+      },
+      {
+        "_id": "6963033c6a8d53ffc9e75d02",
+        "title": "Software Engineer, Application Systems",
+        "subtitle": "",
+        "category": "work",
+        "organization": "Oregon State University",
+        "location": "Corvallis, OR, USA",
+        "startDate": "2025-09-16T00:00:00.000Z",
+        "endDate": "2026-03-20T00:00:00.000Z",
+        "current": false,
+        "description": "Software Engineer building application service layers, REST APIs, and LWC-based workflow systems with a focus on scalability, production reliability, and data-driven process improvements.",
+        "technologies": [
+          "Salesforce Apex",
+          "Lightning Web Components",
+          "REST APIs",
+          "JavaScript",
+          "SQL",
+          "Debug Logs",
+          "Agile",
+          "SDLC"
+        ],
+        "achievements": [
+          "Architected application service layers and REST APIs supporting 5K+ record transactions.",
+          "Resolved query bottlenecks and production defects, reducing recurring incidents by 30%.",
+          "Codified schema-driven validation rules, lowering rework across 3+ production workflow paths."
+        ],
+        "icon": "",
+        "order": 0,
+        "createdAt": "2026-01-11T01:56:12.310Z",
+        "updatedAt": "2026-06-03T21:53:16.424Z",
+        "__v": 5
+      },
+      {
+        "_id": "6a18a6e335ef08f35e333bb7",
+        "title": "Software Engineer",
+        "subtitle": "",
+        "category": "work",
+        "organization": "Oregon State University",
+        "location": "Corvallis, OR, USA",
+        "startDate": "2024-06-16T00:00:00.000Z",
+        "endDate": "2025-08-15T00:00:00.000Z",
+        "current": false,
+        "description": "Software Engineer developing scalable Salesforce intake workflows using Apex, asynchronous processing, validation rules, and data-quality checks for high-volume operational systems.",
+        "technologies": [
+          "Salesforce Apex",
+          "fflib",
+          "Lightning Web Components",
+          "Asynchronous Jobs",
+          "Validation Rules",
+          "Data Processing",
+          "Debugging"
+        ],
+        "achievements": [
+          "Implemented bulk-safe Apex transactions, reducing form-processing retries by 40%.",
+          "Engineered data pipelines and validation checks across 25K+ record workflows.",
+          "Raised release quality with defect traces, validation rules, and review checks across 4 delivery artifacts."
+        ],
+        "icon": "",
+        "order": 0,
+        "createdAt": "2026-05-28T20:34:43.947Z",
+        "updatedAt": "2026-09-03T03:26:21.372Z",
+        "__v": 1
+      },
+      {
+        "_id": "696328701a0f1189f692c3d1",
+        "title": "Master of Engineering in Computer Science",
+        "subtitle": "",
+        "category": "education",
+        "organization": "Oregon State University",
+        "location": "Oregon, United States",
+        "startDate": "2024-04-01T00:00:00.000Z",
+        "endDate": "2026-03-20T00:00:00.000Z",
+        "current": false,
+        "description": "Completed graduate studies focused on software engineering, backend systems, distributed systems, data pipelines, cloud-native development, and full-stack application design.",
+        "technologies": [
+          "Java",
+          "Python",
+          "Go",
+          "React",
+          "Spring Boot",
+          "Kafka",
+          "PostgreSQL",
+          "Docker",
+          "CI/CD",
+          "LLM Workflows"
+        ],
+        "achievements": [
+          "Completed M.S. in Computer Science with 3.81/4.00 GPA.",
+          "Built production-style projects using Java, Spring Boot, React, Kafka, PostgreSQL, Docker, and LLM workflows.",
+          "Strengthened expertise in scalable backend systems, data processing, cloud tooling, and software architecture."
+        ],
+        "icon": "",
+        "order": 0,
+        "createdAt": "2026-01-11T04:34:56.532Z",
+        "updatedAt": "2026-05-28T20:42:19.020Z",
+        "__v": 3
+      },
+      {
+        "_id": "696303e26a8d53ffc9e75d1c",
+        "title": "Full Stack Software Engineer",
+        "subtitle": "",
+        "category": "work",
+        "organization": "Hexaware Technologies Pvt. Ltd.",
+        "location": "Mumbai, India",
+        "startDate": "2022-08-01T00:00:00.000Z",
+        "endDate": "2024-02-29T00:00:00.000Z",
+        "current": false,
+        "description": "Full Stack Developer building Java/Spring Boot microservices, Angular workflows, REST APIs, and SQL-backed application modules for account-management and onboarding systems.",
+        "technologies": [
+          "Java",
+          "Spring Boot",
+          "Hibernate/JPA",
+          "Angular",
+          "REST APIs",
+          "SQL",
+          "Redis",
+          "JUnit",
+          "Mockito",
+          "CI/CD",
+          "Git"
+        ],
+        "achievements": [
+          "Delivered Java/Spring Boot microservices and APIs across 2 account workflows.",
+          "Refactored service layers and DTO validation, reaching 95% unit test coverage.",
+          "Optimized API/database performance, lowering latency by 35% and incident turnaround by 25%."
+        ],
+        "icon": "",
+        "order": 0,
+        "createdAt": "2026-01-11T01:58:58.039Z",
+        "updatedAt": "2026-06-19T21:40:00.492Z",
+        "__v": 3
+      },
+      {
+        "_id": "6a9904c4ffa1332fbf786085",
+        "title": "Associate Software Engineer",
+        "subtitle": "",
+        "category": "work",
+        "organization": "LeadSquared",
+        "location": "Mumbai, India",
+        "startDate": "2022-06-02T00:00:00.000Z",
+        "endDate": "2022-07-03T00:00:00.000Z",
+        "current": false,
+        "description": "Worked on production CRM workflows, API integrations, and tenant-specific data processing across sales and marketing operations.",
+        "technologies": [
+          "Key Skills: Java",
+          "JavaScript",
+          "SQL",
+          "REST APIs",
+          "Multi-Tenant Systems",
+          "API Integration",
+          "Production Debugging"
+        ],
+        "achievements": [
+          "Developed multi-tenant workflows for lead creation, updates, and activity processing.",
+          "Implemented REST APIs with duplicate detection and structured error handling.",
+          "Resolved production defects through root-cause analysis and targeted fixes."
+        ],
+        "icon": "",
+        "order": 0,
+        "createdAt": "2026-09-03T05:25:24.418Z",
+        "updatedAt": "2026-09-03T05:30:54.910Z",
+        "__v": 0
+      },
+      {
+        "_id": "69630546f2374fdbc658faf3",
+        "title": "Software Engineer Intern",
+        "subtitle": "",
+        "category": "internship",
+        "organization": "LeadSquared",
+        "location": "Mumbai, India",
+        "startDate": "2021-08-01T00:00:00.000Z",
+        "endDate": "2022-05-31T00:00:00.000Z",
+        "current": false,
+        "description": "Contributed to backend and CRM workflow development for a multi-tenant B2B SaaS platform using Java, JavaScript, SQL, and REST APIs.",
+        "technologies": [
+          "Java",
+          "JavaScript",
+          "SQL",
+          "REST APIs",
+          "Unit Testing",
+          "Debugging"
+        ],
+        "achievements": [
+          "Built API and SQL components for lead and activity-processing workflows.",
+          "Added payload validation, error handling, and data-processing logic.",
+          "Debugged application issues using logs, queries, and unit tests."
+        ],
+        "icon": "",
+        "order": 0,
+        "createdAt": "2026-01-11T02:04:54.932Z",
+        "updatedAt": "2026-09-03T05:23:19.548Z",
+        "__v": 5
+      },
+      {
+        "_id": "696328f01a0f1189f692c3eb",
+        "title": "Bachelor of Engineering in Computer Engineering",
+        "subtitle": "",
+        "category": "education",
+        "organization": "University Of Mumbai",
+        "location": "Mumba, India",
+        "startDate": "2018-07-15T00:00:00.000Z",
+        "endDate": "2022-05-16T00:00:00.000Z",
+        "current": false,
+        "description": "Completed undergraduate studies in computer engineering with a strong foundation in programming, object-oriented design, databases, operating systems, computer networks, and web development.",
+        "technologies": [
+          "Java",
+          "SQL",
+          "JavaScript",
+          "HTML/CSS",
+          "Data Structures",
+          "Algorithms",
+          "OOP",
+          "DBMS",
+          "Operating Systems",
+          "Git"
+        ],
+        "achievements": [
+          "Completed B.E. in Computer Engineering with 3.78/4.00 GPA.",
+          "Built strong fundamentals in data structures, algorithms, OOP, databases, operating systems, and networks.",
+          "Organized an IEEE workshop on project development, peer reviews, and Git-based collaboration."
+        ],
+        "icon": "",
+        "order": 0,
+        "createdAt": "2026-01-11T04:37:04.611Z",
+        "updatedAt": "2026-06-20T04:36:25.677Z",
+        "__v": 3
+      }
+    ]
+  },
+  "blogs": {
+    "generatedAt": "2026-12-09T09:34:41.427Z",
+    "value": [
+      {
+        "_id": "6a0b4016f7b0ced06c5cca0e",
+        "title": "Agentic AI: How to Save on Tokens",
+        "excerpt": "Caching, lazy-loading, routing, compaction, and practical ways to reduce LLM agent costs without hurting quality.",
+        "content": "Your first AI agent might start simple: a short system prompt, a couple of tools, and one clear task.\n\nBut that rarely stays small for long.\n\nAs the agent grows, you add more instructions, more tools, memory, retrieval, logs, examples, and maybe even multiple MCP servers. Before you know it, every request is carrying thousands of tokens before the model even starts answering.\n\nThat is where agentic AI becomes expensive.\n\nThe problem is not only that the model is being called too often. The bigger issue is that the same tokens are often sent again and again. Long system prompts, tool definitions, memory blocks, raw tool outputs, and old conversation history can quietly become the largest part of your cost.\n\nThe good news is that token usage can be reduced without simply making the agent worse. A lot of the savings come from better system design.\n\nIn this post, I’ll walk through the main ways to reduce token cost in agentic AI systems:\n\nReuse repeated tokens with prompt caching\nUse semantic caching when users ask similar questions\nAvoid loading every tool up front\nRoute easier tasks to cheaper models\nUse subagents for focused work\nKeep the active context clean\n\nThe main idea is simple: do not make the model read tokens that do not help with the current task.\n\nWhy Token Costs Grow So Fast\n\nA normal chatbot usually responds to one message at a time.\n\nAn agent does much more than that.\n\nIt may plan a task, call tools, read files, search data, inspect logs, retry failed steps, update state, and then summarize what happened. Each step can add more tokens to the conversation.\n\nThe expensive parts usually come from:\n\nLong system prompts\nLarge tool schemas\nToo many MCP tool descriptions\nRepeated memory blocks\nFull logs and stack traces\nRaw search results\nLong conversation history\nRepeated retrieval output\nLarge models being used for simple tasks\n\nAt a small scale, this may not seem like a big deal. But once the agent runs many times per day, every unnecessary token becomes a recurring cost.\n\nIt also affects quality. A bloated context gives the model more noise to sort through. The agent may pick the wrong tool, miss the important detail, or reason over stale information.\n\nSo token optimization is not just about saving money. It also helps make the agent faster, cleaner, and more reliable.\n\nPrompt Caching\n\nPrompt caching is one of the easiest wins for agentic systems.\n\nMany agents have a stable beginning to the prompt. This can include system instructions, tool definitions, output rules, examples, product context, or safety rules.\n\nIf that beginning stays the same across requests, the model provider or inference system may be able to cache it. Instead of reprocessing the same tokens every time, the system can reuse previous work.\n\nThat is the basic idea behind prompt caching or prefix caching.\n\nFor example, if your agent always sends the same 8,000-token system prompt, you do not want to pay full price to process those same 8,000 tokens on every single call.\n\nPrompt caching helps most when the stable part of the prompt is placed at the beginning.\n\nA better structure looks like this:\n\nStable system instructions\nStable tool definitions\nStable examples\nStable output rules\nUser request\nRetrieved data\nCurrent task state\n\nThe stable content should come first. The variable content should come later.\n\nThis matters because prompt caching usually depends on exact prefix matching. Even small changes can break the cache.\n\nA timestamp in the wrong place can break it.\nA reordered tool list can break it.\nA changed space or formatting change can break it.\nUser-specific details placed too early can break it.\n\nSo if you want prompt caching to work well, make the top of your prompt stable, predictable, and boring.\n\nPrompt caching works best when:\n\nYour system prompt is long\nTool definitions stay mostly the same\nThe agent makes repeated calls\nThe same instructions are reused often\nThe provider gives discounted cached input tokens\n\nIt is not a magic fix, but for agents with large stable prompts, it is usually one of the first optimizations worth adding.\n\nSemantic Caching\n\nSemantic caching is different from prompt caching.\n\nPrompt caching looks for exact repeated tokens. Semantic caching looks for repeated meaning.\n\nFor example, these two questions are worded differently:\n\n“What is prompt caching?”\n\n“Can you explain prompt caching in simple terms?”\n\nA semantic cache can understand that both questions are asking for almost the same thing. If a good answer already exists, the system can return the cached answer instead of calling the LLM again.\n\nThis usually works through embeddings.\n\nThe user request is converted into a vector. That vector is compared with previous requests. If the similarity is high enough, the system returns the stored answer.\n\nThis can save a lot of money for products where users ask similar questions again and again.\n\nIt works well for:\n\nFAQ bots\nDocumentation assistants\nInternal support tools\nCustomer service answers\nRepeated product questions\nStable educational content\n\nBut semantic caching has risks.\n\nTwo questions can look similar while still requiring different answers.\n\nFor example:\n\n“How do I delete a user account?”\n\n“How do I delete a user account in the staging environment?”\n\nThese are close, but they may need different steps. Returning the wrong cached answer could confuse the user or cause a real issue.\n\nThat is why semantic caching needs careful rules.\n\nYou need to think about:\n\nSimilarity thresholds\nUser-level separation\nWorkspace-level separation\nData freshness\nPermissions\nTime-to-live rules\nWhether the answer depends on current data\nWhether cached answers are safe to reuse\n\nSemantic caching is useful, but I would not build it too early.\n\nFirst, look at your logs. If users are asking the same types of questions repeatedly, then semantic caching may be worth it. If every request is unique, it may not save much.\n\nPrompt caching is usually a quick win for long stable prompts. Semantic caching is more useful when many users ask the same thing in different words.\n\nDo Not Load Every Tool Up Front\n\nAnother reason agents become expensive is tool bloat.\n\nAt the start, giving the model every available tool feels convenient. The agent can see everything it might need.\n\nBut once you have dozens or hundreds of tools, the prompt becomes large and noisy.\n\nThis is common with MCP servers. A single MCP server can expose many tools, and each tool may include a detailed schema. If every tool is loaded into every request, the model has to read a lot of information it may never use.\n\nThat creates two problems:\n\nHigher token cost\nWorse tool selection\n\nThe model may get confused when too many similar tools are available at the same time.\n\nA better approach is to use lazy-loaded tools.\n\nInstead of loading every full tool definition immediately, give the agent a smaller tool index.\n\nFor example:\n\nAvailable tool groups:\n\nEmail tools\nCalendar tools\nFile tools\nDatabase tools\nGitHub tools\nSearch tools\n\nThe agent first decides which group it needs. Then only the relevant detailed tools are loaded.\n\nThis keeps the first context smaller and cleaner.\n\nA good agent does not need the entire world in the prompt. It needs enough information to decide what to inspect next.\n\nA cleaner structure looks like this:\n\nCore behavior rules\nShort tool index\nCurrent user task\nRelevant state\nOnly the tools needed for this step\n\nLazy-loading is especially useful when:\n\nYou have many tools\nTool schemas are large\nMost tasks only need a few tools\nTools can be grouped by purpose\nThe model often picks the wrong tool\nMCP context is making prompts too large\n\nThere is a trade-off. The agent may need one extra step to search for or load the right tool. But for large tool systems, that extra step can be worth it.\n\nUse Cheaper Models for Easier Work\n\nNot every task needs the strongest model.\n\nSome tasks are simple:\n\nReformat JSON\nExtract names from text\nClassify a message\nRewrite a short sentence\nPick a tool category\nSummarize a small result\nCheck if output follows a schema\n\nUsing your most expensive model for every small task is wasteful.\n\nThis is where model routing helps.\n\nModel routing means sending different tasks to different models based on complexity.\n\nA simple setup could look like this:\n\nSimple formatting task: small model\nClassification task: small model\nTool selection: small model\nComplex coding task: stronger model\nArchitecture reasoning: stronger model\nHigh-risk answer: strongest model\n\nThis can reduce cost while keeping quality high for the tasks that actually need stronger reasoning.\n\nBut routing has a risk.\n\nThe system has to decide how hard a task is before the final answer exists. Sometimes a request looks simple but needs careful reasoning. If the router sends it to a weaker model, the answer may be wrong.\n\nThat is why routing should be measured, not guessed.\n\nTrack:\n\nCost per request\nEscalation rate\nError rate\nLatency\nUser satisfaction\nTask completion rate\nQuality compared to the stronger model\n\nRouting can save a lot, but only if it does not quietly reduce answer quality.\n\nUse Cascading When Quality Matters\n\nCascading is a safer version of routing.\n\nInstead of deciding everything up front, you let a cheaper model try first. Then a checker decides whether the answer is good enough. If the answer is weak, the request goes to a stronger model.\n\nA simple cascade looks like this:\n\nUser request\nCheap model generates answer\nChecker reviews the answer\nIf good, return it\nIf weak, escalate to stronger model\n\nThis works well when the answer can be checked automatically.\n\nGood use cases include:\n\nJSON output\nData extraction\nClassification\nMath with verifiable answers\nMultiple-choice answers\nFormatting tasks\nCode that can be tested\n\nCascading is harder for open-ended writing, architecture decisions, or subjective reasoning because quality is harder to measure automatically.\n\nThe benefit is that the system does not fully trust the cheap model. It gives the cheap model a chance, but still has a path to escalate.\n\nThis can be a strong balance between cost and quality.\n\nUse Subagents for Focused Work\n\nSubagents are another way to reduce context size and improve focus.\n\nInstead of making one large agent do everything, you can split work into smaller agents.\n\nFor example:\n\nMain agent: plans and coordinates\nSearch agent: finds relevant files\nCode agent: makes changes\nReview agent: checks correctness\nSummary agent: compresses state\n\nEach subagent receives only the context it needs.\n\nThis can save tokens because the main agent does not need to carry every detail all the time. A subagent can complete a narrow task and return a short summary.\n\nSubagents help when:\n\nA task can be separated clearly\nA smaller model can handle part of the work\nTool-heavy work should be isolated\nThe main context is getting too large\nThe system needs cleaner intermediate outputs\n\nThe savings may not always be huge because the main agent still coordinates the process. But subagents can improve reliability because each one has a clearer job.\n\nThe important part is to keep subagents narrow.\n\nA subagent with too many responsibilities becomes another bloated agent.\n\nKeep the Context Clean\n\nContext cleanup is one of the most important parts of agent design.\n\nAgents collect a lot of junk while working:\n\nRaw tool outputs\nFull logs\nOld plans\nDuplicate file contents\nFailed attempts\nRepeated observations\nStale search results\nIntermediate details that no longer matter\n\nIf all of this stays in the active context, the agent becomes slower, more expensive, and more confused.\n\nThe better approach is to separate active context from archived context.\n\nActive context should contain only what the model needs right now.\n\nFor example:\n\nCurrent goal: fix the login refresh bug\nRelevant files: auth.ts, session.ts, auth.test.ts\nKnown issue: session token is overwritten after refresh\nFailing test: session_refresh_keeps_user\nNext step: patch refresh handling and rerun the targeted test\n\nThat is useful context.\n\nThe raw logs, full grep results, duplicate file dumps, and dead-end attempts can be archived somewhere else. The model does not need to reread all of that every time.\n\nTools should also be designed to return less noise.\n\nInstead of returning everything, tools can return:\n\nTop 5 relevant results\nOnly the failing test names first\nA short summary with a link to full logs\nFile snippets instead of entire files\nRelevant lines around a match\n\nGood tools reduce context bloat before it starts.\n\nCompaction can also help.\n\nCompaction means turning a long working history into a shorter useful summary. But it should not be generic summarization. A good compacted state needs to preserve the details that matter for the task.\n\nFor coding agents, keep:\n\nFiles changed\nBugs found\nTests run\nRemaining failures\nUser constraints\nArchitecture decisions\nImportant commands\nNext steps\n\nDrop:\n\nRepeated logs\nDead-end attempts\nDuplicate outputs\nOld plans\nRaw search noise\n\nGood compaction keeps the agent moving. Bad compaction removes the details the agent needed.\n\nPractical Checklist\n\nIf you are trying to reduce token cost in an agentic AI system, start with this checklist.\n\nPrompt caching:\n\nKeep stable instructions at the top\nPut variable content later\nAvoid timestamps in the cached prefix\nKeep tool order stable\nUse provider caching features when available\n\nSemantic caching:\n\nAdd it only after you see repeated questions\nUse embeddings to find similar requests\nAdd user and workspace isolation\nSet clear TTL rules\nAvoid caching risky or permission-sensitive answers\n\nTool loading:\n\nDo not load every tool up front\nUse a short tool index\nLoad detailed schemas only when needed\nGroup tools by domain\nKeep tool descriptions clear\n\nModel routing:\n\nSend simple tasks to cheaper models\nUse stronger models for complex reasoning\nStart with conservative routing\nTrack quality, not only cost\nAdd escalation paths\n\nSubagents:\n\nGive each subagent a narrow job\nUse smaller models where possible\nKeep subagent context small\nReturn summaries instead of raw dumps\nAvoid creating more context noise\n\nContext cleanup:\n\nKeep active context small\nArchive raw output\nSummarize useful state\nDrop stale attempts\nLimit tool output size\nCompact based on task-specific rules\n\nFinal Thoughts\n\nSaving tokens in agentic AI is not about one trick. It is about designing the system so the model only sees what it needs.\n\nPrompt caching helps when the agent has a large stable prompt.\nSemantic caching helps when users ask repeated questions.\nLazy-loaded tools help when the tool list becomes too large.\nRouting and cascading help when many tasks do not need the strongest model.\nSubagents help isolate focused work.\nContext cleanup helps almost every agent because it removes noise.\n\nThe simplest rule is still the most important one:\n\nDo not make the model read unnecessary tokens.\n\nThat one idea can reduce cost, lower latency, and make the agent more reliable.\n\nAs agentic systems become more common, token efficiency will become a core part of AI engineering. The best agents will not just use powerful models. They will use the right model, with the right context, at the right time.",
+        "coverImage": "https://ik.imagekit.io/oatualrih/portfolio/images/AgenticAI_5S7vdFXFe.png",
+        "author": {
+          "_id": "69631de132b02958c10bf775",
+          "name": "Naitik Shah",
+          "avatar": "https://ui-avatars.com/api/?name=Admin&background=3B82F6&color=fff"
+        },
+        "tags": [
+          "Agentic AI",
+          "AI Agents",
+          "Token Optimization",
+          "LLM Cost",
+          "Prompt Caching",
+          "Semantic Caching",
+          "Context Engineering",
+          "Model Routing",
+          "Subagents",
+          "MCP",
+          "AI Engineering"
+        ],
+        "category": "general",
+        "published": true,
+        "views": 5,
+        "readTime": 5,
+        "createdAt": "2026-05-18T16:36:38.403Z",
+        "updatedAt": "2026-09-02T21:57:20.513Z",
+        "slug": "agentic-ai-how-to-save-on-tokens",
+        "__v": 0
+      },
+      {
+        "_id": "69631de232b02958c10bf781",
+        "title": "Getting Started with MERN Stack",
+        "slug": "getting-started-with-mern-stack",
+        "excerpt": "Learn how to build full-stack applications using MongoDB, Express, React, and Node.js.",
+        "content": "# Getting Started with MERN Stack\n\nThe MERN stack is a popular choice for building modern web applications. It consists of:\n\n- **MongoDB**: NoSQL database\n- **Express**: Backend framework\n- **React**: Frontend library\n- **Node.js**: JavaScript runtime\n\nIn this guide, we'll explore how to set up and build your first MERN application.\n\n## Prerequisites\n\n- Basic JavaScript knowledge\n- Node.js installed\n- MongoDB installed or Atlas account\n\n## Let's get started!",
+        "coverImage": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800",
+        "author": {
+          "_id": "69631de132b02958c10bf775",
+          "name": "Naitik Shah",
+          "avatar": "https://ui-avatars.com/api/?name=Admin&background=3B82F6&color=fff"
+        },
+        "tags": [
+          "mern",
+          "javascript",
+          "tutorial"
+        ],
+        "category": "tutorial",
+        "published": true,
+        "views": 10,
+        "readTime": 8,
+        "__v": 0,
+        "createdAt": "2026-01-11T03:49:54.042Z",
+        "updatedAt": "2026-05-27T23:18:08.979Z"
+      }
+    ]
+  }
+}

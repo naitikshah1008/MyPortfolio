@@ -1,23 +1,19 @@
 import api from "./api";
+import { readContent, removeContent, writeContent } from "./contentCache";
 
 const SKILLS_CACHE_KEY = "skills-data-v1";
 let skillsPromise;
 
-export const getCachedSkills = () => {
-  try {
-    const cached = localStorage.getItem(SKILLS_CACHE_KEY);
-    return cached ? JSON.parse(cached) : [];
-  } catch (error) {
-    return [];
-  }
-};
+export const getCachedSkills = () =>
+  readContent(SKILLS_CACHE_KEY, "skills", (data) => (Array.isArray(data) ? data : null)) ||
+  [];
 
 export const loadSkills = async () => {
   if (!skillsPromise) {
     skillsPromise = api
       .get("/skills")
       .then(({ data }) => {
-        localStorage.setItem(SKILLS_CACHE_KEY, JSON.stringify(data));
+        writeContent(SKILLS_CACHE_KEY, data);
         return data;
       })
       .catch((error) => {
@@ -33,5 +29,5 @@ export const prefetchSkills = () => loadSkills().catch(() => {});
 
 export const invalidateSkillsCache = () => {
   skillsPromise = null;
-  localStorage.removeItem(SKILLS_CACHE_KEY);
+  removeContent(SKILLS_CACHE_KEY);
 };

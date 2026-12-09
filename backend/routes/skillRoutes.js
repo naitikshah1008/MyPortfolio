@@ -8,8 +8,11 @@ import {
   reorderSkills,
 } from "../controllers/skillController.js";
 import { protect, admin } from "../middleware/auth.js";
+import { validateObjectId } from "../middleware/validateObjectId.js";
 
 const router = express.Router();
+
+router.param("id", validateObjectId);
 
 // @route   GET /api/skills
 // @desc    Get all skills

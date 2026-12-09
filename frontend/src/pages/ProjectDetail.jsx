@@ -44,7 +44,11 @@ const ProjectDetail = () => {
           id,
           project: missing ? null : cached,
           loading: false,
-          error: missing ? null : "Unable to refresh project details. Please try again.",
+          // Saved content is already on screen; only surface the error otherwise.
+          error:
+            missing || cached
+              ? null
+              : "Unable to load project details. Please try again.",
         });
       }
     };
