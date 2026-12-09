@@ -58,7 +58,7 @@ const Login = () => {
                   value={formData.email}
                   onChange={handleChange}
                   className="input pl-10"
-                  placeholder="admin@portfolio.com"
+                  autoComplete="username"
                   required
                 />
               </div>
@@ -91,9 +91,6 @@ const Login = () => {
             </button>
           </form>
 
-          <p className="text-center text-sm text-gray-600 dark:text-gray-400 mt-6">
-            Default: admin@portfolio.com / admin123
-          </p>
         </div>
       </motion.div>
     </div>

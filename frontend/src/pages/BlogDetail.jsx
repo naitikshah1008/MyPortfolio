@@ -1,13 +1,15 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { FiCalendar, FiEye, FiArrowLeft, FiUser } from "react-icons/fi";
+import { FiArrowLeft } from "react-icons/fi";
 import toast from "react-hot-toast";
 import api from "../utils/api";
 import { getSnapshotBlog } from "../utils/blogs";
+import { formatFullDate } from "../utils/dates";
+import useProfileStore from "../store/profileStore";
 
 const BlogDetail = () => {
   const { id } = useParams();
+  const ownerName = useProfileStore((state) => state.profile?.name);
   // Show the post from the snapshot built into the site right away, then
   // refresh it from the API.
   const [blog, setBlog] = useState(() => getSnapshotBlog(id));
@@ -33,9 +35,8 @@ const BlogDetail = () => {
         if (!active) return;
         if (error.response?.status === 404) {
           setBlog(null);
-          toast.error("Blog post not found");
         } else if (!saved) {
-          toast.error("Failed to load blog post");
+          toast.error("Failed to load this post");
         }
       })
       .finally(() => {
@@ -49,18 +50,12 @@ const BlogDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen pt-24 pb-12">
-        <div className="container max-w-4xl">
-          <div className="animate-pulse">
-            <div className="h-8 bg-gray-300 dark:bg-dark-700 rounded w-1/3 mb-4"></div>
-            <div className="h-12 bg-gray-300 dark:bg-dark-700 rounded w-full mb-4"></div>
-            <div className="mb-8 h-96 rounded-lg bg-gray-300 dark:bg-dark-700"></div>
-            <div className="space-y-3">
-              <div className="h-4 bg-gray-300 dark:bg-dark-700 rounded"></div>
-              <div className="h-4 bg-gray-300 dark:bg-dark-700 rounded"></div>
-              <div className="h-4 bg-gray-300 dark:bg-dark-700 rounded w-3/4"></div>
-            </div>
-          </div>
+      <div className="container page max-w-3xl">
+        <div className="animate-pulse space-y-4">
+          <div className="h-3 w-32 rounded bg-stone-200 dark:bg-dark-700" />
+          <div className="h-9 w-3/4 rounded bg-stone-200 dark:bg-dark-700" />
+          <div className="h-3 w-full rounded bg-stone-200 dark:bg-dark-700" />
+          <div className="h-3 w-5/6 rounded bg-stone-200 dark:bg-dark-700" />
         </div>
       </div>
     );
@@ -68,142 +63,64 @@ const BlogDetail = () => {
 
   if (!blog) {
     return (
-      <div className="min-h-screen pt-24 pb-12">
-        <div className="container text-center">
-          <h1 className="text-4xl font-bold font-display mb-4">
-            Blog Post Not Found
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mb-8">
-            The blog post you're looking for doesn't exist.
-          </p>
-          <Link
-            to="/blog"
-            className="btn-primary inline-flex items-center gap-2"
-          >
-            <FiArrowLeft /> Back to Blog
-          </Link>
-        </div>
+      <div className="container page max-w-3xl">
+        <h1 className="page-title">Post not found</h1>
+        <p className="page-lead">
+          It may have been unpublished or the link is incorrect.
+        </p>
+        <Link to="/blog" className="btn-primary mt-8">
+          All posts
+        </Link>
       </div>
     );
   }
 
+  const coverImage = blog.coverImage || blog.image;
+  const meta = [
+    blog.author?.name || ownerName,
+    formatFullDate(blog.createdAt),
+    blog.readTime ? `${blog.readTime} min read` : null,
+  ].filter(Boolean);
+
   return (
-    <div className="min-h-screen pt-24 pb-12">
-      <div className="container max-w-4xl">
-        {/* Back Button */}
-        <Link
-          to="/blog"
-          className="mb-8 inline-flex items-center gap-2 font-medium text-primary-700 transition-colors hover:text-primary-900 dark:text-primary-300 dark:hover:text-primary-200"
-        >
-          <FiArrowLeft /> Back to Blog
-        </Link>
+    <article className="container page max-w-3xl">
+      <Link to="/blog" className="link-quiet text-sm">
+        <FiArrowLeft size={14} />
+        All posts
+      </Link>
 
-        <article>
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8"
-          >
-            <h1 className="text-5xl font-bold font-display mb-4">
-              {blog.title}
-            </h1>
+      <header className="mt-8">
+        <p className="font-mono text-[13px] text-zinc-500 dark:text-dark-400">
+          {meta.join(" · ")}
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-balance md:text-[2.6rem]">
+          {blog.title}
+        </h1>
+        {blog.excerpt && (
+          <p className="mt-5 text-lg leading-relaxed text-zinc-600 dark:text-dark-300">
+            {blog.excerpt}
+          </p>
+        )}
+      </header>
 
-            <div className="flex flex-wrap items-center gap-4 text-gray-600 dark:text-gray-400 mb-6">
-              <div className="flex items-center gap-2">
-                <FiUser size={18} />
-                <span>{blog.author?.name || "Admin"}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <FiCalendar size={18} />
-                <span>
-                  {new Date(blog.createdAt).toLocaleDateString("en-US", {
-                    month: "long",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <FiEye size={18} />
-                <span>{blog.views || 0} views</span>
-              </div>
-            </div>
+      {coverImage && (
+        <img
+          src={coverImage}
+          alt=""
+          className="mt-10 w-full rounded-xl border border-stone-200 dark:border-dark-700"
+        />
+      )}
 
-            {blog.tags && blog.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 mb-6">
-                {blog.tags.map((tag, i) => (
-                  <span
-                    key={i}
-                    className="rounded-md bg-primary-50 px-3 py-1 text-sm text-primary-800 dark:bg-primary-900/30 dark:text-primary-200"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </motion.div>
-
-          {/* Featured Image */}
-          {(blog.coverImage || blog.image) && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 }}
-              className="mb-12"
-            >
-              <img
-                src={blog.coverImage || blog.image}
-                alt={blog.title}
-                className="h-[500px] w-full rounded-lg object-cover shadow-sm"
-              />
-            </motion.div>
-          )}
-
-          {/* Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="prose prose-lg dark:prose-invert max-w-none"
-          >
-            {/* Excerpt */}
-            {blog.excerpt && (
-              <p className="text-xl text-gray-700 dark:text-gray-300 leading-relaxed mb-8 font-medium content-display">
-                {blog.excerpt}
-              </p>
-            )}
-
-            {/* Main Content */}
-            <div className="text-gray-700 dark:text-gray-300 leading-relaxed space-y-4 content-display">
-              {blog.content || blog.excerpt}
-            </div>
-          </motion.div>
-
-          {/* Footer */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="mt-12 pt-8 border-t border-gray-200 dark:border-dark-700"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
-                  Written by
-                </p>
-                <p className="text-lg font-bold font-display">
-                  {blog.author?.name || "Admin"}
-                </p>
-              </div>
-              <Link to="/blog" className="btn-secondary">
-                More Articles
-              </Link>
-            </div>
-          </motion.div>
-        </article>
+      <div className="content-display mt-10 text-[17px] leading-[1.85] text-zinc-800 dark:text-dark-100">
+        {blog.content}
       </div>
-    </div>
+
+      {blog.tags?.length > 0 && (
+        <p className="mt-12 border-t border-stone-200 pt-6 font-mono text-[13px] text-zinc-500 dark:border-dark-700 dark:text-dark-400">
+          {blog.tags.join(" · ")}
+        </p>
+      )}
+    </article>
   );
 };
 

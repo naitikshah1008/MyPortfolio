@@ -1,6 +1,6 @@
 {
   "homepage": {
-    "generatedAt": "2026-12-09T09:34:41.851Z",
+    "generatedAt": "2026-12-09T11:15:01.818Z",
     "value": {
       "ownerProfile": {
         "_id": "69631de132b02958c10bf775",
@@ -88,10 +88,10 @@
             "Google Calendar API",
             "Docker"
           ],
-          "category": "web application",
+          "category": "web applications",
           "links": {
             "github": "https://github.com/naitikshah1008/CalSync-AI",
-            "live": "https://www.loom.com/share/ba79a135d1ec47cd8058117ee35e81e6",
+            "live": "",
             "demo": ""
           },
           "featured": true,
@@ -99,7 +99,7 @@
           "status": "completed",
           "tags": [],
           "createdAt": "2026-01-11T04:20:20.059Z",
-          "updatedAt": "2026-07-12T19:08:04.336Z",
+          "updatedAt": "2026-12-09T11:04:45.626Z",
           "__v": 0,
           "projectDate": "2026-03-18T00:00:00.000Z"
         },
@@ -249,7 +249,7 @@
     }
   },
   "projects": {
-    "generatedAt": "2026-12-09T09:34:41.810Z",
+    "generatedAt": "2026-12-09T11:15:01.818Z",
     "value": [
       {
         "_id": "6a53ececb8edbcac90f88b30",
@@ -364,10 +364,10 @@
           "Google Calendar API",
           "Docker"
         ],
-        "category": "web application",
+        "category": "web applications",
         "links": {
           "github": "https://github.com/naitikshah1008/CalSync-AI",
-          "live": "https://www.loom.com/share/ba79a135d1ec47cd8058117ee35e81e6",
+          "live": "",
           "demo": ""
         },
         "featured": true,
@@ -375,7 +375,7 @@
         "status": "completed",
         "tags": [],
         "createdAt": "2026-01-11T04:20:20.059Z",
-        "updatedAt": "2026-07-12T19:08:04.336Z",
+        "updatedAt": "2026-12-09T11:04:45.626Z",
         "__v": 0,
         "projectDate": "2026-03-18T00:00:00.000Z"
       },
@@ -559,7 +559,7 @@
     ]
   },
   "skills": {
-    "generatedAt": "2026-12-09T09:34:41.162Z",
+    "generatedAt": "2026-12-09T11:15:01.814Z",
     "value": [
       {
         "_id": "6a99099fffa1332fbf7860e3",
@@ -876,7 +876,7 @@
     ]
   },
   "experiences": {
-    "generatedAt": "2026-12-09T09:34:41.169Z",
+    "generatedAt": "2026-12-09T11:15:01.817Z",
     "value": [
       {
         "_id": "6a990565ffa1332fbf78608d",
@@ -886,8 +886,8 @@
         "organization": "Stripe",
         "location": "San Francisco, CA",
         "startDate": "2026-05-05T00:00:00.000Z",
-        "endDate": null,
-        "current": true,
+        "endDate": "2026-10-31T00:00:00.000Z",
+        "current": false,
         "description": "Developing production backend services for Smart Disputes using Ruby, asynchronous processing, provider APIs, and webhook-driven workflows.",
         "technologies": [
           "Ruby",
@@ -907,7 +907,7 @@
         "icon": "",
         "order": 0,
         "createdAt": "2026-09-03T05:28:05.271Z",
-        "updatedAt": "2026-09-03T05:38:32.300Z",
+        "updatedAt": "2026-12-09T11:08:18.804Z",
         "__v": 0
       },
       {
@@ -1140,7 +1140,7 @@
     ]
   },
   "blogs": {
-    "generatedAt": "2026-12-09T09:34:41.427Z",
+    "generatedAt": "2026-12-09T11:15:02.023Z",
     "value": [
       {
         "_id": "6a0b4016f7b0ced06c5cca0e",

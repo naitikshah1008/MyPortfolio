@@ -1,368 +1,231 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FiArrowRight } from "react-icons/fi";
-import { useEffect, useState, useRef } from "react";
+import Magnetic from "../components/effects/Magnetic";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Hero from "../components/Hero";
 import ProjectCard from "../components/ProjectCard";
-import SkillCard from "../components/SkillCard";
+import SectionHeader from "../components/SectionHeader";
 import CodingProfilesSection from "../components/CodingProfilesSection";
-import { loadGsapWithScrollTrigger } from "../utils/animations";
+import Reveal from "../components/effects/Reveal";
+import Marquee from "../components/effects/Marquee";
 import {
   cacheHomepageData,
   getCachedHomepageData,
   loadHomepageData,
 } from "../utils/homepage";
+import { getCachedExperiences, loadExperiences } from "../utils/experiences";
+import { getCachedBlogs, loadBlogs } from "../utils/blogs";
+import { getCachedSkills, loadSkills, sortSkills } from "../utils/skills";
+import {
+  preloadBlogView,
+  preloadExperienceView,
+  preloadProjectsView,
+  preloadSkillsView,
+} from "../utils/routePreloaders";
+import { formatDateRange, formatFullDate } from "../utils/dates";
 import useProfileStore from "../store/profileStore";
+
+const WORK_CATEGORIES = ["work", "internship", "freelance"];
 
 const Home = () => {
   const [cachedHomepageData] = useState(getCachedHomepageData);
   const [featuredProjects, setFeaturedProjects] = useState(
     cachedHomepageData?.featuredProjects || []
   );
-  const [skills, setSkills] = useState(cachedHomepageData?.skills || []);
-  const [loading, setLoading] = useState(!cachedHomepageData);
-  const [stats, setStats] = useState(
-    cachedHomepageData?.stats || {
-      totalProjects: 0,
-      yearsExperience: 0,
-    }
-  );
+  const [allSkills, setAllSkills] = useState(getCachedSkills);
+  const [homeSkills, setHomeSkills] = useState(cachedHomepageData?.skills || []);
   const [codingProfiles, setCodingProfiles] = useState(
     cachedHomepageData?.codingProfiles || []
   );
+  const [experiences, setExperiences] = useState(getCachedExperiences);
+  const [posts, setPosts] = useState(getCachedBlogs);
+  const [stats, setStats] = useState(cachedHomepageData?.stats || null);
+  const [loading, setLoading] = useState(!cachedHomepageData);
   const setProfile = useProfileStore((state) => state.setProfile);
-
-  const projectsRef = useRef(null);
-  const skillsRef = useRef(null);
 
   useEffect(() => {
     if (cachedHomepageData?.ownerProfile) {
       setProfile(cachedHomepageData.ownerProfile);
     }
 
-    const fetchData = async () => {
-      try {
-        const data = await loadHomepageData();
-
+    loadHomepageData()
+      .then((data) => {
         setFeaturedProjects(data.featuredProjects || []);
-        setSkills(data.skills || []);
+        setHomeSkills(data.skills || []);
+        setStats(data.stats || null);
         setCodingProfiles(data.codingProfiles || []);
-        setStats(
-          data.stats || {
-            totalProjects: 0,
-            yearsExperience: 0,
-          }
-        );
-        if (data.ownerProfile) {
-          setProfile(data.ownerProfile);
-        }
+        if (data.ownerProfile) setProfile(data.ownerProfile);
         cacheHomepageData(data);
-      } catch (error) {
-        if (!cachedHomepageData) {
-          toast.error("Failed to load content");
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
+      })
+      .catch(() => {
+        if (!cachedHomepageData) toast.error("Couldn't load content. Please refresh.");
+      })
+      .finally(() => setLoading(false));
 
-    fetchData();
+    // Secondary sections: shown from saved content, refreshed quietly.
+    loadExperiences().then(setExperiences).catch(() => {});
+    loadBlogs().then(setPosts).catch(() => {});
+    loadSkills().then(setAllSkills).catch(() => {});
   }, [cachedHomepageData, setProfile]);
 
-  // GSAP ScrollTrigger animations
-  useEffect(() => {
-    if (!loading && featuredProjects.length > 0 && projectsRef.current) {
-      let animation;
-      let cancelled = false;
-
-      loadGsapWithScrollTrigger().then((gsap) => {
-        if (cancelled || !projectsRef.current) return;
-
-        animation = gsap.fromTo(
-          ".project-card-gsap",
-          {
-            y: 100,
-            opacity: 0,
-          },
-          {
-            scrollTrigger: {
-              trigger: projectsRef.current,
-              start: "top 80%",
-            },
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            stagger: 0.2,
-            ease: "power3.out",
-            clearProps: "all",
-          },
-        );
-      });
-
-      return () => {
-        cancelled = true;
-        animation?.kill();
-      };
-    }
-  }, [loading, featuredProjects]);
-
-  useEffect(() => {
-    if (!loading && skills.length > 0 && skillsRef.current) {
-      let animation;
-      let cancelled = false;
-
-      loadGsapWithScrollTrigger().then((gsap) => {
-        if (cancelled || !skillsRef.current) return;
-
-        animation = gsap.fromTo(
-          ".skill-card-gsap",
-          {
-            scale: 0.8,
-            opacity: 0,
-          },
-          {
-            scrollTrigger: {
-              trigger: skillsRef.current,
-              start: "top 80%",
-            },
-            scale: 1,
-            opacity: 1,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: "back.out(1.7)",
-            clearProps: "all",
-          },
-        );
-      });
-
-      return () => {
-        cancelled = true;
-        animation?.kill();
-      };
-    }
-  }, [loading, skills]);
+  const recentRoles = experiences
+    .filter((exp) => WORK_CATEGORIES.includes(exp.category))
+    .slice(0, 4);
+  const recentPosts = posts.slice(0, 3);
+  const skills = sortSkills(allSkills.length ? allSkills : homeSkills);
+  const half = Math.ceil(skills.length / 2);
+  const skillRows = skills.length > 10 ? [skills.slice(0, half), skills.slice(half)] : [skills];
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <Hero />
+    <>
+      <Hero experiences={experiences} stats={stats} />
 
-      {/* Featured Projects Section */}
-      <section
-        ref={projectsRef}
-        className="section border-y border-stone-200 bg-stone-100/70 dark:border-dark-700 dark:bg-dark-800"
-      >
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-100">
-              Featured{" "}
-              <span className="gradient-text">Projects</span>
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Check out some of my recent work
-            </p>
-          </motion.div>
+      {/* Selected work */}
+      <section className="container pb-20 md:pb-28">
+        <SectionHeader
+          title="Selected work"
+          to="/projects"
+          linkLabel="All projects"
+          onLinkIntent={preloadProjectsView}
+        />
 
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="card-3d p-6 animate-pulse">
-                  <div className="bg-gray-300 dark:bg-dark-700 h-48 rounded-lg mb-4"></div>
-                  <div className="h-6 bg-gray-300 dark:bg-dark-700 rounded mb-2"></div>
-                  <div className="h-4 bg-gray-300 dark:bg-dark-700 rounded"></div>
+        {loading ? (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="card animate-pulse overflow-hidden">
+                <div className="aspect-[16/10] bg-stone-100 dark:bg-dark-700" />
+                <div className="space-y-3 p-5">
+                  <div className="h-4 w-1/2 rounded bg-stone-200 dark:bg-dark-700" />
+                  <div className="h-3 rounded bg-stone-200 dark:bg-dark-700" />
+                  <div className="h-3 w-4/5 rounded bg-stone-200 dark:bg-dark-700" />
                 </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {featuredProjects.map((project, index) => (
-                <div key={project._id} className="project-card-gsap">
-                  <ProjectCard project={project} />
-                </div>
-              ))}
-            </div>
-          )}
-
-          <div className="text-center mt-12">
-            <Link to="/projects" className="btn-primary inline-block">
-              View All Projects
-            </Link>
+              </div>
+            ))}
           </div>
-        </div>
+        ) : (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredProjects.map((project, index) => (
+              <Reveal key={project._id} delay={index * 110} className="h-full">
+                <ProjectCard project={project} />
+              </Reveal>
+            ))}
+          </div>
+        )}
       </section>
 
-      {/* Skills Section */}
-      <section ref={skillsRef} className="section">
-        <div className="container">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-gray-100">
-              My{" "}
-              <span className="gradient-text">Skills</span>
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Technologies and tools I work with
-            </p>
-          </motion.div>
+      {/* Experience summary */}
+      {recentRoles.length > 0 && (
+        <section className="container pb-20 md:pb-28">
+          <SectionHeader
+            title="Experience"
+            to="/experience"
+            linkLabel="Full experience"
+            onLinkIntent={preloadExperienceView}
+          />
+          <ul className="divide-y divide-stone-200 dark:divide-dark-700">
+            {recentRoles.map((exp, index) => (
+              <Reveal
+                as="li"
+                key={exp._id}
+                delay={index * 90}
+                className="group relative grid gap-1 py-4 transition-[padding] duration-300 before:absolute before:inset-y-3 before:left-0 before:w-[2px] before:origin-top before:scale-y-0 before:rounded-full before:bg-gradient-to-b before:from-primary-500 before:to-violet-400 before:transition-transform before:duration-300 hover:pl-4 hover:before:scale-y-100 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
+              >
+                <p className="min-w-0">
+                  <span className="font-medium text-zinc-900 dark:text-dark-50">
+                    {exp.title}
+                  </span>
+                  {exp.organization && (
+                    <span className="muted"> · {exp.organization}</span>
+                  )}
+                </p>
+                <p className="font-mono text-[13px] text-zinc-500 dark:text-dark-400">
+                  {formatDateRange(exp.startDate, exp.endDate, exp.current)}
+                </p>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+      )}
 
-          {loading ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-                <div key={i} className="card p-6 animate-pulse">
-                  <div className="h-12 bg-gray-300 dark:bg-dark-700 rounded mb-4"></div>
-                  <div className="h-4 bg-gray-300 dark:bg-dark-700 rounded"></div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {skills.map((skill, index) => (
-                <div key={skill._id} className="skill-card-gsap">
-                  <SkillCard skill={skill} />
-                </div>
-              ))}
-            </div>
-          )}
+      {/* Toolkit */}
+      {skills.length > 0 && (
+        <section className="container pb-20 md:pb-28">
+          <SectionHeader
+            title="Toolkit"
+            to="/skills"
+            linkLabel="All skills"
+            onLinkIntent={preloadSkillsView}
+          />
+          <Reveal className="space-y-3">
+            {skillRows.map((row, index) => (
+              <Marquee
+                key={index}
+                items={row}
+                reverse={index % 2 === 1}
+                renderItem={(skill) => (
+                  <span className="glass-surface inline-flex items-center rounded-lg px-3.5 py-2 font-mono text-[13px] text-zinc-700 transition-colors hover:border-primary-300 hover:text-primary-700 dark:text-dark-200 dark:hover:border-primary-700 dark:hover:text-primary-300">
+                    {skill.name}
+                  </span>
+                )}
+              />
+            ))}
+          </Reveal>
+        </section>
+      )}
 
-          <div className="text-center mt-12">
-            <Link to="/skills" className="btn-outline inline-block">
-              View All Skills
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Coding Profiles Section */}
       <CodingProfilesSection profiles={codingProfiles} loading={loading} />
 
-      {/* CTA Section - Minimalistic */}
-      <section className="relative overflow-hidden border-t border-stone-200 bg-white px-4 py-12 dark:border-dark-700 dark:bg-dark-900 sm:px-6 md:py-16 lg:px-8">
-        <div className="container relative z-10 px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="max-w-4xl mx-auto text-center"
-          >
-            {/* Minimalistic Divider */}
-            <motion.div
-              initial={{ width: 0 }}
-              whileInView={{ width: "100%" }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-              className="mb-16 h-px bg-stone-200 dark:bg-dark-700"
-            />
-
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="text-4xl md:text-5xl font-bold mb-6 text-gray-900 dark:text-gray-100"
-            >
-              Let's Work{" "}
-              <span className="gradient-text">Together</span>
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-              className="text-lg md:text-xl mb-12 max-w-2xl mx-auto text-gray-600 dark:text-gray-400 leading-relaxed"
-            >
-              Have a project in mind? Let's create something amazing together.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
-            >
-              <Link
-                to="/contact"
-                className="btn-primary group gap-2 px-8 py-4"
-              >
-                <span>Get In Touch</span>
-                <FiArrowRight className="transition-transform group-hover:translate-x-1" />
-              </Link>
-
-              <Link
-                to="/projects"
-                className="btn-outline px-8 py-4"
-              >
-                View My Work
-              </Link>
-            </motion.div>
-
-            {/* Real Stats - Minimalistic */}
-            {!loading && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.6 }}
-                className="grid grid-cols-2 gap-8 md:gap-12 max-w-lg mx-auto pt-12 border-t border-gray-200 dark:border-dark-700"
-              >
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.7 }}
-                  className="text-center"
+      {/* Writing */}
+      {recentPosts.length > 0 && (
+        <section className="container pb-20 md:pb-28">
+          <SectionHeader
+            title="Writing"
+            to="/blog"
+            linkLabel="All posts"
+            onLinkIntent={preloadBlogView}
+          />
+          <ul className="divide-y divide-stone-200 dark:divide-dark-700">
+            {recentPosts.map((post, index) => (
+              <Reveal as="li" key={post._id} delay={index * 90}>
+                <Link
+                  to={`/blog/${post.slug || post._id}`}
+                  className="group grid gap-1 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
                 >
-                  <div className="gradient-text mb-2 text-4xl font-bold md:text-5xl">
-                    {stats.totalProjects}
-                  </div>
-                  <div className="text-sm md:text-base text-gray-600 dark:text-gray-400">
-                    Projects
-                  </div>
-                </motion.div>
+                  <span className="font-medium text-zinc-900 group-hover:text-primary-700 dark:text-dark-50 dark:group-hover:text-primary-300">
+                    {post.title}
+                  </span>
+                  <span className="font-mono text-[13px] text-zinc-500 dark:text-dark-400">
+                    {formatFullDate(post.createdAt)}
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </section>
+      )}
 
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.8 }}
-                  className="text-center"
-                >
-                  <div className="gradient-text mb-2 text-4xl font-bold md:text-5xl">
-                    {stats.yearsExperience}
-                  </div>
-                  <div className="text-sm md:text-base text-gray-600 dark:text-gray-400">
-                    Years Experience
-                  </div>
-                </motion.div>
-              </motion.div>
-            )}
-
-            {/* Minimalistic Divider */}
-            <motion.div
-              initial={{ width: 0 }}
-              whileInView={{ width: "100%" }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.9, duration: 0.8 }}
-              className="mt-16 h-px bg-stone-200 dark:bg-dark-700"
-            />
-          </motion.div>
-        </div>
+      {/* Contact */}
+      <section className="border-t border-stone-200 dark:border-dark-700">
+        <Reveal className="container flex flex-col gap-6 py-16 md:flex-row md:items-center md:justify-between md:py-20">
+          <div className="max-w-xl">
+            <h2 className="section-title text-3xl md:text-4xl">
+              Let&apos;s build something <span className="text-gradient">reliable</span>.
+            </h2>
+            <p className="muted mt-3">
+              Have a role, a project, or a question in mind? I&apos;m happy to
+              hear about it.
+            </p>
+          </div>
+          <Magnetic className="self-start md:self-auto">
+            <Link to="/contact" className="btn-primary btn-shine px-5 py-3">
+              Contact me
+              <FiArrowRight size={16} />
+            </Link>
+          </Magnetic>
+        </Reveal>
       </section>
-    </div>
+    </>
   );
 };
 

@@ -1,31 +1,32 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+// index.html applies the theme before first paint (saved choice, otherwise the
+// system preference). This store starts from whatever that script decided.
+const initialTheme = () =>
+  typeof document !== "undefined" &&
+  document.documentElement.classList.contains("dark")
+    ? "dark"
+    : "light";
+
+const applyTheme = (theme) => {
+  document.documentElement.classList.toggle("dark", theme === "dark");
+};
+
 const useThemeStore = create(
   persist(
     (set) => ({
-      theme: "dark",
+      theme: initialTheme(),
 
       toggleTheme: () =>
         set((state) => {
-          const newTheme = state.theme === "light" ? "dark" : "light";
-
-          // Update document class
-          if (newTheme === "dark") {
-            document.documentElement.classList.add("dark");
-          } else {
-            document.documentElement.classList.remove("dark");
-          }
-
-          return { theme: newTheme };
+          const theme = state.theme === "light" ? "dark" : "light";
+          applyTheme(theme);
+          return { theme };
         }),
 
       setTheme: (theme) => {
-        if (theme === "dark") {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
+        applyTheme(theme);
         set({ theme });
       },
     }),
@@ -34,18 +35,5 @@ const useThemeStore = create(
     }
   )
 );
-
-// Initialize theme on load
-const initializeTheme = () => {
-  const stored = localStorage.getItem("theme-storage");
-  if (stored) {
-    const { state } = JSON.parse(stored);
-    if (state.theme === "dark") {
-      document.documentElement.classList.add("dark");
-    }
-  }
-};
-
-initializeTheme();
 
 export default useThemeStore;

@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { FiCalendar, FiEye } from "react-icons/fi";
 import toast from "react-hot-toast";
+import Reveal from "../components/effects/Reveal";
 import { getCachedBlogs, loadBlogs } from "../utils/blogs";
+import { formatFullDate } from "../utils/dates";
 
 const Blog = () => {
   const [blogs, setBlogs] = useState(getCachedBlogs);
@@ -20,129 +20,86 @@ const Blog = () => {
       .finally(() => setLoading(false));
   }, []);
 
-  const filteredBlogs = blogs.filter(
-    (blog) =>
-      blog.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      blog.excerpt?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      blog.tags?.some((tag) =>
-        tag.toLowerCase().includes(searchTerm.toLowerCase())
+  const term = searchTerm.trim().toLowerCase();
+  const filteredBlogs = term
+    ? blogs.filter(
+        (blog) =>
+          blog.title?.toLowerCase().includes(term) ||
+          blog.excerpt?.toLowerCase().includes(term) ||
+          blog.tags?.some((tag) => tag.toLowerCase().includes(term))
       )
-  );
+    : blogs;
 
   return (
-    <div className="min-h-screen pt-24 pb-12">
-      <div className="container">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-12"
-        >
-          <h1 className="text-5xl font-bold font-display mb-4">Blog</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Thoughts, tutorials, and insights about web development and
-            technology
-          </p>
-        </motion.div>
+    <div className="container page">
+      <Reveal as="header" className="page-header">
+        <h1 className="page-title">Writing</h1>
+        <p className="page-lead">
+          Notes on building software: engineering practices, tools, and
+          lessons from projects.
+        </p>
+      </Reveal>
 
-        {/* Search */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="max-w-2xl mx-auto mb-12"
-        >
-          <input
-            type="text"
-            placeholder="Search articles..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="input"
-          />
-        </motion.div>
+      <div className="max-w-3xl">
+        {blogs.length > 4 && (
+          <div className="mb-8">
+            <label htmlFor="blog-search" className="sr-only">
+              Search posts
+            </label>
+            <input
+              id="blog-search"
+              type="search"
+              placeholder="Search posts"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="input max-w-sm"
+            />
+          </div>
+        )}
 
-        {/* Blog Grid */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="card p-6 animate-pulse">
-                <div className="h-48 bg-gray-300 dark:bg-dark-700 rounded-lg mb-4"></div>
-                <div className="h-6 bg-gray-300 dark:bg-dark-700 rounded mb-3"></div>
-                <div className="h-4 bg-gray-300 dark:bg-dark-700 rounded mb-2"></div>
-                <div className="h-4 bg-gray-300 dark:bg-dark-700 rounded w-3/4"></div>
+          <div className="space-y-8">
+            {[1, 2].map((i) => (
+              <div key={i} className="animate-pulse space-y-3">
+                <div className="h-3 w-24 rounded bg-stone-200 dark:bg-dark-700" />
+                <div className="h-5 w-2/3 rounded bg-stone-200 dark:bg-dark-700" />
+                <div className="h-3 w-full rounded bg-stone-200 dark:bg-dark-700" />
               </div>
             ))}
           </div>
         ) : filteredBlogs.length === 0 ? (
-          <div className="card p-12 text-center">
-            <p className="text-gray-600 dark:text-gray-400 text-lg">
-              {searchTerm
-                ? "No articles found matching your search."
-                : "No blog posts yet. Check back soon!"}
-            </p>
-          </div>
+          <p className="muted py-12">
+            {term ? "No posts match your search." : "No posts yet."}
+          </p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredBlogs.map((blog, index) => {
-              const coverImage = blog.coverImage || blog.image;
-
-              return (
-                <motion.div
-                  key={blog._id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
+          <ul className="divide-y divide-stone-200 border-y border-stone-200 dark:divide-dark-700 dark:border-dark-700">
+            {filteredBlogs.map((blog, index) => (
+              <Reveal as="li" key={blog._id} delay={index * 80}>
+                <Link
+                  to={`/blog/${blog.slug || blog._id}`}
+                  className="group block py-7"
                 >
-                  <Link
-                    to={`/blog/${blog.slug || blog._id}`}
-                    className="block group"
-                  >
-                    <div className="card h-full overflow-hidden transition-all duration-200">
-                      {coverImage && (
-                        <div className="relative h-48 overflow-hidden">
-                          <img
-                            src={coverImage}
-                            alt={blog.title}
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                          />
-                        </div>
-                      )}
-                      <div className="p-6">
-                        <h2 className="text-2xl font-bold font-display mb-3 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                          {blog.title}
-                        </h2>
-                        <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-3">
-                          {blog.excerpt}
-                        </p>
-                        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
-                          <div className="flex items-center gap-1">
-                            <FiCalendar size={14} />
-                            {new Date(blog.createdAt).toLocaleDateString()}
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <FiEye size={14} />
-                            {blog.views || 0}
-                          </div>
-                        </div>
-                        {blog.tags && blog.tags.length > 0 && (
-                          <div className="flex flex-wrap gap-2">
-                            {blog.tags.slice(0, 3).map((tag, i) => (
-                              <span
-                                key={i}
-                                className="px-2 py-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-xs rounded"
-                              >
-                                #{tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
+                  <p className="font-mono text-[13px] text-zinc-500 dark:text-dark-400">
+                    {formatFullDate(blog.createdAt)}
+                    {blog.readTime ? ` · ${blog.readTime} min read` : ""}
+                  </p>
+                  <h2 className="mt-2 text-xl font-semibold leading-snug group-hover:text-primary-700 dark:group-hover:text-primary-300">
+                    {blog.title}
+                  </h2>
+                  {blog.excerpt && (
+                    <p className="mt-2 line-clamp-3 leading-relaxed text-zinc-600 dark:text-dark-300">
+                      {blog.excerpt}
+                    </p>
+                  )}
+                  {blog.tags?.length > 0 && (
+                    <p className="mt-3 font-mono text-[12.5px] text-zinc-500 dark:text-dark-400">
+                      {blog.tags.slice(0, 4).join(" · ")}
+                    </p>
+                  )}
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
         )}
       </div>
     </div>

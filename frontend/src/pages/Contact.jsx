@@ -1,17 +1,30 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { FiMail, FiUser, FiMessageSquare, FiSend } from "react-icons/fi";
+import { FiArrowUpRight } from "react-icons/fi";
 import toast from "react-hot-toast";
 import api from "../utils/api";
+import useProfileStore from "../store/profileStore";
+import { getSocialLinks } from "../utils/social";
+import Reveal from "../components/effects/Reveal";
+
+const EMPTY = { name: "", email: "", subject: "", message: "" };
+
+// Matches the limits enforced by the API.
+const LIMITS = { name: 100, subject: 200, message: 5000 };
+
+const errorMessage = (error) => {
+  const data = error.response?.data;
+  if (data?.errors?.length) return data.errors[0].msg;
+  if (data?.message) return data.message;
+  return "Couldn't send your message. Please try again, or email me directly.";
+};
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState(EMPTY);
   const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
+  const profile = useProfileStore((state) => state.profile);
+
+  const socialLinks = getSocialLinks(profile).filter((link) => link.id !== "email");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -19,10 +32,10 @@ const Contact = () => {
 
     try {
       await api.post("/contacts", formData);
-      toast.success("Message sent successfully!");
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData(EMPTY);
+      setSent(true);
     } catch (error) {
-      toast.error(error.response?.data?.message || "Failed to send message");
+      toast.error(errorMessage(error));
     } finally {
       setLoading(false);
     }
@@ -33,111 +46,136 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen">
-      <section className="section">
-        <div className="container max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <h1 className="text-5xl font-bold mb-2">
-              Get In <span className="gradient-text">Touch</span>
-            </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400">
-              Have a question or want to work together?
-            </p>
-          </motion.div>
+    <div className="container page">
+      <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16">
+        <Reveal as="header">
+          <h1 className="page-title">Contact</h1>
+          <p className="page-lead">
+            For roles, collaborations, or questions about my work, email me
+            directly or send a message with the form.
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="glass-card p-8"
-          >
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <dl className="mt-10 space-y-5 text-[15px]">
+            {profile?.email && (
+              <div>
+                <dt className="eyebrow">Email</dt>
+                <dd className="mt-1">
+                  <a href={`mailto:${profile.email}`} className="link">
+                    {profile.email}
+                  </a>
+                </dd>
+              </div>
+            )}
+            {socialLinks.length > 0 && (
+              <div>
+                <dt className="eyebrow">Elsewhere</dt>
+                <dd className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+                  {socialLinks.map((link) => (
+                    <a
+                      key={link.id}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link-quiet"
+                    >
+                      {link.label}
+                      <FiArrowUpRight size={14} />
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            )}
+          </dl>
+        </Reveal>
+
+        <Reveal delay={150} className="glass-surface rounded-xl p-6 md:p-8">
+          {sent ? (
+            <div role="status" className="py-10">
+              <h2 className="text-xl font-semibold">Thanks, your message is on its way.</h2>
+              <p className="muted mt-2">I&apos;ll get back to you soon.</p>
+              <button
+                type="button"
+                onClick={() => setSent(false)}
+                className="btn-secondary mt-6"
+              >
+                Send another message
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium mb-2">Name</label>
-                  <div className="relative">
-                    <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="input pl-10"
-                      placeholder="Your name"
-                      required
-                    />
-                  </div>
+                  <label htmlFor="contact-name" className="label">
+                    Name
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    autoComplete="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    maxLength={LIMITS.name}
+                    className="input"
+                    required
+                  />
                 </div>
-
                 <div>
-                  <label className="block text-sm font-medium mb-2">
+                  <label htmlFor="contact-email" className="label">
                     Email
                   </label>
-                  <div className="relative">
-                    <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="input pl-10"
-                      placeholder="your@email.com"
-                      required
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="input"
-                  placeholder="What's this about?"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  Message
-                </label>
-                <div className="relative">
-                  <FiMessageSquare className="absolute left-3 top-3 text-gray-400" />
-                  <textarea
-                    name="message"
-                    value={formData.message}
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    value={formData.email}
                     onChange={handleChange}
-                    rows="3"
-                    className="input pl-10 resize-none"
-                    placeholder="Your message..."
+                    className="input"
                     required
                   />
                 </div>
               </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                <FiSend />
-                {loading ? "Sending..." : "Send Message"}
+              <div>
+                <label htmlFor="contact-subject" className="label">
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  maxLength={LIMITS.subject}
+                  className="input"
+                  required
+                />
+              </div>
+
+              <div>
+                <label htmlFor="contact-message" className="label">
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  maxLength={LIMITS.message}
+                  rows={7}
+                  className="input-textarea"
+                  required
+                />
+              </div>
+
+              <button type="submit" disabled={loading} className="btn-primary btn-shine px-5">
+                {loading ? "Sending…" : "Send message"}
               </button>
             </form>
-          </motion.div>
-        </div>
-      </section>
+          )}
+        </Reveal>
+      </div>
     </div>
   );
 };
